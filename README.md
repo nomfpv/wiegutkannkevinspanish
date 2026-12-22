@@ -1,9 +1,19 @@
-# kevin.es
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/hero-still.webp">
+  <img src="docs/hero.webp" alt="69 Wörter Spanisch kann Kevin. Stand 1. November 2026" width="100%">
+</picture>
+
+<div align="center">
+<br>
+
+<a href="https://wiegutkannkevinspanisch.de"><img alt="live wiegutkannkevinspanisch.de" src="https://img.shields.io/badge/live-wiegutkannkevinspanisch.de-60a5ff?style=for-the-badge&labelColor=0c0d0f"></a>
+<a href="#structure"><img alt="static no backend" src="https://img.shields.io/badge/static-no_backend-60a5ff?style=for-the-badge&labelColor=0c0d0f"></a>
+<a href="#structure"><img alt="cookies none" src="https://img.shields.io/badge/cookies-none-60a5ff?style=for-the-badge&labelColor=0c0d0f"></a>
+
+</div>
 
 Source of [wiegutkannkevinspanisch.de](https://wiegutkannkevinspanisch.de), a deadpan tracker of
 kevin's active spanish vocabulary, counted from the podcast episode by episode.
-
-![wiegutkannkevinspanisch.de](og.png)
 
 No opinions, only receipts: every word links back to the moment it was said.
 Fully static, no backend, no cookies, nothing loaded from a CDN.
