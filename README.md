@@ -3,22 +3,19 @@
   <img src="docs/hero.webp" alt="69 Wörter Spanisch kann Kevin. Stand 1. November 2026" width="100%">
 </picture>
 
-<div align="center">
-<br>
+<h3 align="center"><a href="https://wiegutkannkevinspanisch.de">wiegutkannkevinspanisch.de</a></h3>
 
-<a href="https://wiegutkannkevinspanisch.de"><img alt="live wiegutkannkevinspanisch.de" src="https://img.shields.io/badge/live-wiegutkannkevinspanisch.de-60a5ff?style=for-the-badge&labelColor=0c0d0f"></a>
-<a href="#structure"><img alt="static no backend" src="https://img.shields.io/badge/static-no_backend-60a5ff?style=for-the-badge&labelColor=0c0d0f"></a>
-<a href="#structure"><img alt="cookies none" src="https://img.shields.io/badge/cookies-none-60a5ff?style=for-the-badge&labelColor=0c0d0f"></a>
+<p align="center">A deadpan tracker of kevin's active spanish vocabulary.<br>No opinions, only receipts: every word links back to the moment it was said.</p>
 
-</div>
-
-Source of [wiegutkannkevinspanisch.de](https://wiegutkannkevinspanisch.de), a deadpan tracker of
-kevin's active spanish vocabulary, counted from the podcast episode by episode.
-
-No opinions, only receipts: every word links back to the moment it was said.
-Fully static, no backend, no cookies, nothing loaded from a CDN.
+<a href="https://wiegutkannkevinspanisch.de"><img src="docs/site.webp" alt="the site: all words, all episodes, and a soundboard" width="100%"></a>
 
 ## how it counts
+
+<img src="docs/count.webp" alt="listen to the german subtitles, filter out loanwords, a human checks who said it, publish as static files" width="100%">
+
+<details>
+<summary><b>the same thing in scripts</b></summary>
+<br>
 
 ```
 podcast · youtube      german auto-subtitles via yt-dlp (never the translated "es" track)
@@ -28,7 +25,20 @@ podcast · youtube      german auto-subtitles via yt-dlp (never the translated "
   → src/lib/data.js    → esbuild + tailwind → static files
 ```
 
-## run
+</details>
+
+## run it
+
+```bash
+npm install
+npm run dev        # watch + dev server on :5500
+```
+
+Fully static, no backend, no cookies, nothing loaded from a CDN.
+
+<details>
+<summary><b>all commands</b></summary>
+<br>
 
 ```bash
 npm install
@@ -44,7 +54,11 @@ npm run extract    # one episode: -- <url | file.vtt> [--folge N]
 Needs Node 18+. The data scripts also need `yt-dlp` on the path.
 Routing is hash-based (`#/…`), so the host needs no rewrites.
 
-## structure
+</details>
+
+<details>
+<summary><b>structure</b></summary>
+<br>
 
 ```
 index.html          shell, theme tokens, meta
@@ -64,6 +78,6 @@ app.js, styles.css  build output, deployed as-is
 
 Design: [DESIGN.md](DESIGN.md) · Product: [PRODUCT.md](PRODUCT.md)
 
----
+</details>
 
 <sub>Parody, not affiliated with Papaplatte.</sub>
