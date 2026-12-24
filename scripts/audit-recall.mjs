@@ -29,6 +29,9 @@
      node scripts/audit-recall.mjs --kanal       # Dichte, Kevins YouTube-Kanäle
      node scripts/audit-recall.mjs --top 40      # mehr Fundstellen zeigen
      node scripts/audit-recall.mjs --stichworte  # Gegenprobe über deutsche Cues
+     node scripts/audit-recall.mjs --nur ID,ID   # nur diese Videos
+     node scripts/audit-recall.mjs --knapp       # eine Zeile je Stelle, nur Unbekanntes
+                                                 # (so hängt es am Wochenbericht)
 
    Erwartetes Rauschen, das man beim Lesen aussortiert: Ortsnamen („Playa de
    los Reyes", „Los Angeles"), Domains („edeltalk.de"), Französisch („Tour de
@@ -47,6 +50,9 @@ const args = process.argv.slice(2);
 const ONLY_CHANNEL = args.includes('--kanal');
 const CUE_MODE = args.includes('--stichworte');
 const TOP = args.includes('--top') ? Number(args[args.indexOf('--top') + 1]) || 25 : 25;
+
+const KNAPP = args.includes('--knapp');
+const NUR = args.includes('--nur') ? new Set((args[args.indexOf('--nur') + 1] || '').split(',').filter(Boolean)) : null;
 
 /* Deutsche Stichwörter für --stichworte. Bewusst NUR eindeutig spanischbezogene:
    „wie sagt man" und „übersetzt" wurden wieder entfernt, die trafen zu 95 %
@@ -103,6 +109,7 @@ if (existsSync(HITS_FILE)) {
 
 const files = readdirSync(CACHE_DIR).filter((f) => {
   if (!f.endsWith('.vtt')) return false;
+  if (NUR) return NUR.has(f.replace(/\.vtt$/, ''));
   return ONLY_CHANNEL === channelIds.has(f.replace(/\.vtt$/, ''));
 });
 
@@ -173,6 +180,15 @@ for (const f of files) {
 }
 
 bursts.sort((a, b) => b.n - a.n);
+
+/* „la" allein ist meist Los Angeles: Es braucht drei VERSCHIEDENE Wörter, und
+   mindestens zwei davon dürfen dem Lexikon nicht bekannt sein. */
+if (KNAPP) {
+  for (const b of bursts.filter((x) => x.words.length >= MIN && x.words.length - x.known >= 2).slice(0, TOP)) {
+    console.log(`${b.id}: ${b.snippet.slice(60, 260).trim()}`);
+  }
+  process.exit(0);
+}
 
 console.log(`Transkripte: ${files.length} (${ONLY_CHANNEL ? 'Kanäle' : 'Podcast'})`);
 console.log(`Spanisch-Bursts: ${bursts.length} — die ${Math.min(TOP, bursts.length)} dichtesten:\n`);

@@ -19,7 +19,7 @@
 
 ```
 podcast · youtube      german auto-subtitles via yt-dlp (never the translated "es" track)
-  → build-data         90 episodes          scan-channels   last N videos
+  → build-data         every episode        scan-channels   last N videos
   → lib/spanish.mjs    real words count; loanwords (burrito, tapas …) don't
   → speaker check      subtitles don't know who's talking, a human decides per hit
   → src/lib/data.js    → esbuild + tailwind → static files
@@ -71,6 +71,9 @@ scripts/
   build-data.mjs    podcast → data.js
   scan-*.mjs        channel scan and speaker review
   lib/spanish.mjs   the dictionary that decides what counts
+  lib/folgen.mjs    subtitle cache, one episode at a time
+  lib/urteile.mjs   carries speaker verdicts over a rescan
+  test/             offline tests, `npm test`
   og.mjs            share image
   data/             reviewed hits
 assets/fonts/       schibsted grotesk, martian mono

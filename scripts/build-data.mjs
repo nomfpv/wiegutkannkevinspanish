@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Automatischer Daten-Builder für kevin.es
    ----------------------------------------
-   Holt die 90 neuesten Edeltalk-Folgen, zieht die deutsche Original-
+   Holt alle Edeltalk-Folgen, zieht die deutsche Original-
    Transkription (Auto-Untertitel), erkennt darin Spanisch und schreibt
    src/lib/data.js.
 
@@ -15,23 +15,21 @@
    eine echte Lernkurve.
 
    Optionen:
-     --limit N     Anzahl Folgen (Default 90)
+     --limit N     nur die N neuesten Folgen (Default: alle)
      --no-cache    Untertitel nicht aus dem lokalen Cache lesen/schreiben
      --dry         Nur analysieren, data.js NICHT schreiben
 */
 
-import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 import {
-  fetchPlaylist, fetchSubs, toPlainText, countSpanish, deFor, tierFor, katFor, KATEGORIEN,
+  fetchPlaylist, toPlainText, countSpanish, deFor, tierFor, katFor, KATEGORIEN,
   epNum, cleanTitle, clipFenster,
 } from './lib/spanish.mjs';
+import { CHANNEL_URL, holeFolge, schreibeGanz } from './lib/folgen.mjs';
 
-const CHANNEL_URL = 'https://www.youtube.com/@edeltalkpodcast/videos';
 const OUTPUT_DIR = join(process.cwd(), 'src', 'lib');
 const DATA_FILE = join(OUTPUT_DIR, 'data.js');
-const CACHE_DIR = join(tmpdir(), 'kevin-es-cache');
 /* Handgeprüfte Treffer aus Kevins YouTube-Kanälen (scripts/scan-channels.mjs).
    Nur `verdict: "kevin"` zählt — siehe Kopf von scan-channels.mjs. */
 const CHANNEL_HITS_FILE = join(process.cwd(), 'scripts', 'data', 'channel-hits.json');
@@ -42,7 +40,8 @@ const PODCAST_HITS_FILE = join(process.cwd(), 'scripts', 'data', 'podcast-hits.j
 /* videoId → Map(kanonischesWort → Anzahl), nur verdict "kevin"/"auto"/"unsicher", nur tier 'real'.
    "auto" zählt wie "kevin" (automatisch zugeordnet), landet aber nicht im Soundboard. */
 function loadKevinOnly() {
-  if (!existsSync(PODCAST_HITS_FILE)) return null;
+  /* Ohne diese Datei würde alles zählen, auch was Dominik und Gäste sagen.
+     Früher lief der Bau dann ungefiltert weiter — jetzt ist hier Schluss. */
   try {
     const d = JSON.parse(readFileSync(PODCAST_HITS_FILE, 'utf8'));
     const byVideo = new Map();
@@ -50,8 +49,13 @@ function loadKevinOnly() {
        der Seite gekennzeichnet — sie zählen mit, sind aber nicht belegt. */
     const sicher = new Set(), unsicherWort = new Set();
     let kevin = 0, auto = 0, unsicher = 0, andere = 0;
-    for (const h of d.hits || []) {
-      if (h.tier !== 'real') continue;
+    const lehn = new Map();
+    for (const h of d.hits) {
+      if (h.tier !== 'real') {
+        if (!lehn.has(h.videoId)) lehn.set(h.videoId, new Map());
+        lehn.get(h.videoId).set(h.es, (lehn.get(h.videoId).get(h.es) || 0) + 1);
+        continue;
+      }
       if (h.verdict === 'kevin' || h.verdict === 'auto' || h.verdict === 'unsicher') {
         if (h.verdict === 'kevin') { kevin += 1; sicher.add(h.es); }
         else if (h.verdict === 'auto') { auto += 1; sicher.add(h.es); }
@@ -65,10 +69,12 @@ function loadKevinOnly() {
     console.log(`🎙  Sprecher-Prüfung Podcast: ${kevin} belegt Kevin, ${auto} automatisch Kevin (ohne Soundboard), ${unsicher} unsicher (zählen mit), `
       + `${andere} verworfen (wörtlich Dominik oder Eigenname).\n`);
     byVideo.nurUnsicher = unsicherWort;
+    byVideo.lehn = lehn;
+    byVideo.folgen = new Set(d.folgen.map((f) => f.id));
     return byVideo;
   } catch (err) {
-    console.log(`⚠ podcast-hits.json nicht lesbar (${err.message}) — zähle ungefiltert.\n`);
-    return null;
+    console.error(`❌ podcast-hits.json nicht lesbar (${err.message}). Erst \`node scripts/scan-podcast.mjs\` laufen lassen.`);
+    process.exit(1);
   }
 }
 const KEVIN_ONLY = loadKevinOnly();
@@ -106,11 +112,9 @@ function loadClips() {
 const CLIPS = loadClips();
 
 const args = process.argv.slice(2);
-const LIMIT = args.includes('--limit') ? Number(args[args.indexOf('--limit') + 1]) || 90 : 90;
+const LIMIT = args.includes('--limit') ? Number(args[args.indexOf('--limit') + 1]) || 2000 : 2000;
 const USE_CACHE = !args.includes('--no-cache');
 const DRY = args.includes('--dry');
-
-if (USE_CACHE) { try { mkdirSync(CACHE_DIR, { recursive: true }); } catch { /* egal */ } }
 
 /* ---------- Helfer ---------- */
 function fmtDate(yyyymmdd) {
@@ -128,8 +132,12 @@ function fmtDur(sec) {
    alten Titelformate („… - Edeltalk #295", „… - EDELTALK 242"). */
 
 /* ---------- 1) Videoliste ---------- */
-console.log(`🎬 Analysiere die ${LIMIT} neuesten Edeltalk-Folgen…\n`);
-const videos = fetchPlaylist(CHANNEL_URL, LIMIT).slice(0, LIMIT);
+console.log('🎬 Analysiere die Edeltalk-Folgen…\n');
+const gelistet = fetchPlaylist(CHANNEL_URL, LIMIT).slice(0, LIMIT);
+/* Nur Folgen, die der Sprecher-Scan aufgenommen hat. Eine gerade erschienene
+   ohne Untertitel stünde sonst als „kein Spanisch" auf der Seite. */
+const videos = gelistet.filter((v) => KEVIN_ONLY.folgen.has(v.id));
+for (const v of gelistet) if (!KEVIN_ONLY.folgen.has(v.id)) console.log(`⏳ Noch nicht im Sprecher-Scan, übersprungen: ${v.title}`);
 console.log(`✓ ${videos.length} Videos gefunden.\n`);
 
 /* ---------- 2) Pro Video: Untertitel holen + Spanisch zählen ---------- */
@@ -139,54 +147,16 @@ for (let i = 0; i < videos.length; i++) {
   const v = videos[i];
   console.log(`[${i + 1}/${videos.length}] ${v.title}`);
 
-  let vtt = '';
-  let uploadDate = null;
-  let duration = v.duration;
-  const cacheFile = join(CACHE_DIR, `${v.id}.vtt`);
-  const metaFile = join(CACHE_DIR, `${v.id}.json`);
+  const { text: vtt, uploadDate, duration, ausCache, grund } = holeFolge(v, { cache: USE_CACHE });
+  console.log(vtt ? `  → ${ausCache ? 'aus Cache' : 'geladen'} (${vtt.length} Zeichen)` : `  ⚠ ${grund}`);
 
-  if (USE_CACHE && existsSync(cacheFile)) {
-    vtt = readFileSync(cacheFile, 'utf8');
-    if (existsSync(metaFile)) {
-      try {
-        const m = JSON.parse(readFileSync(metaFile, 'utf8'));
-        uploadDate = m.uploadDate ?? null;
-        duration = m.duration ?? duration;
-      } catch { /* egal */ }
-    }
-    console.log(`  → aus Cache (${vtt.length} Zeichen)`);
-  } else {
-    const res = fetchSubs(v.url);
-    vtt = res.text;
-    uploadDate = res.uploadDate;
-    if (res.duration) duration = res.duration;
-    if (!res.ok) {
-      console.log('  ⚠ Keine deutschen Untertitel gefunden');
-    } else {
-      console.log(`  → Untertitel erhalten (${vtt.length} Zeichen)`);
-      if (USE_CACHE) {
-        try {
-          writeFileSync(cacheFile, vtt, 'utf8');
-          writeFileSync(metaFile, JSON.stringify({ uploadDate, duration }), 'utf8');
-        } catch { /* egal */ }
-      }
-    }
-  }
-
-  let counts = vtt && vtt.trim().length > 10 ? countSpanish(toPlainText(vtt)) : new Map();
-
-  /* Echtes Spanisch nur zählen, wenn die Sprecher-Prüfung es Kevin zuordnet.
+  /* Echtes Spanisch kommt aus der Sprecher-Prüfung, nicht noch einmal aus dem
+     Text: So bleibt eine Folge vollständig, deren Untertitel gerade nicht laden.
      Lehnwörter bleiben ungefiltert — sie zählen ohnehin nicht als Sprach-
      kenntnis, deshalb wurde für sie keine Sprecher-Prüfung gemacht. */
-  if (KEVIN_ONLY) {
-    const kevin = KEVIN_ONLY.get(v.id) || new Map();
-    const gefiltert = new Map();
-    for (const [word, n] of counts) {
-      if (tierFor(word) !== 'real') gefiltert.set(word, n);
-      else if (kevin.has(word)) gefiltert.set(word, kevin.get(word));
-    }
-    counts = gefiltert;
-  }
+  const counts = new Map(KEVIN_ONLY.get(v.id));
+  const lehn = vtt ? countSpanish(toPlainText(vtt)) : KEVIN_ONLY.lehn.get(v.id) || new Map();
+  for (const [word, n] of lehn) if (tierFor(word) !== 'real') counts.set(word, n);
   if (counts.size) {
     const real = [...counts.entries()].filter(([w]) => tierFor(w) === 'real');
     const loan = [...counts.entries()].filter(([w]) => tierFor(w) === 'lehnwort');
@@ -200,9 +170,15 @@ for (let i = 0; i < videos.length; i++) {
 }
 
 /* ---------- 3) Chronologisch sortieren (älteste zuerst) ---------- */
-const haveDates = episodes.every((e) => e.uploadDate);
-if (haveDates) episodes.sort((a, b) => a.uploadDate.localeCompare(b.uploadDate));
-else episodes.reverse();
+const ohneDatum = episodes.filter((e) => !e.uploadDate);
+if (ohneDatum.length) {
+  console.error(`❌ Kein Datum für: ${ohneDatum.map((e) => e.title).join(' | ')}`);
+  console.error('   Ohne Datum stimmt die Reihenfolge der Lernkurve nicht. Meist hilft ein neuer Versuch.');
+  process.exit(1);
+}
+/* Erst umdrehen (YouTube liefert neueste zuerst), dann stabil nach Datum: so
+   stehen auch zwei Folgen vom selben Tag richtig herum. */
+episodes.reverse().sort((a, b) => a.uploadDate.localeCompare(b.uploadDate));
 
 /* ---------- 4) Aggregation ---------- */
 const allWords = new Map(); // canonEs -> { es, de, folge, count, tier }
@@ -228,7 +204,7 @@ episodes.forEach((ep, idx) => {
       // `folge` = echte Folgennummer (steht im Titel), fürs Anzeigen
       allWords.set(es, {
         es, de: deFor(es) || es, folge: nr, count: c, tier, kat: katFor(es),
-        ...(KEVIN_ONLY?.nurUnsicher?.has(es) ? { unsicher: true } : {}),
+        ...(KEVIN_ONLY.nurUnsicher.has(es) ? { unsicher: true } : {}),
       });
       if (tier === 'real') { newReal.push(es); cumulativeReal += 1; }
       else newLoan.push(es);
@@ -295,7 +271,8 @@ if (existsSync(CHANNEL_HITS_FILE)) {
     console.log(`\n📺 Kanäle: ${KANAL.vonKevin} von ${KANAL.geprueft} Treffern aus `
       + `${KANAL.videos} Videos sind belegt Kevin.`);
   } catch (err) {
-    console.log(`\n⚠ channel-hits.json nicht lesbar (${err.message}) — Kanäle übersprungen.`);
+    console.error(`\n❌ channel-hits.json nicht lesbar (${err.message}). Abbruch, sonst fehlen die Wörter von den Kanälen.`);
+    process.exit(1);
   }
 } else {
   console.log('\nℹ Keine channel-hits.json — erst `node scripts/scan-channels.mjs` laufen lassen.');
@@ -421,7 +398,7 @@ if (DRY) {
   console.log('\n(--dry: data.js NICHT geschrieben)');
 } else {
   try { mkdirSync(OUTPUT_DIR, { recursive: true }); } catch { /* egal */ }
-  writeFileSync(DATA_FILE, out, 'utf8');
+  schreibeGanz(DATA_FILE, out);
   console.log(`\n✅ Geschrieben nach ${DATA_FILE}`);
   console.log('   Jetzt: npm run build');
 }

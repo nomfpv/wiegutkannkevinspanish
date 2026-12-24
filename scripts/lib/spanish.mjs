@@ -230,6 +230,11 @@ const PHRASES = {
   'Muy loca':                { de: 'sehr verrückt', tier: 'real' },
   'Muy caliente':            { de: 'sehr scharf', tier: 'real' },
 
+  /* #434, die Weihnachtsfolge: Sie beginnt mit dem Lied. Beide Zeilen kamen im
+     ganzen Bestand vorher nie vor und fehlten deshalb in der Liste. */
+  'Próspero año y felicidad': { de: '„Ein gutes neues Jahr und viel Glück." (Liedzeile)', tier: 'real', aliases: ['prospero ano y felicidad', 'próspero año y felicidad'] },
+  'Feliz Navidad':  { de: 'frohe Weihnachten', tier: 'real' },
+
   /* `olla kital` aus #407: „Herzlich willkommen zum Edeltalk zusammen mit
      Dominik und Jo. Jo. Olla Kital Freunde, was geht ab?" — dieselbe Begrüssung,
      nur bis zur Unkenntlichkeit verhört. Genau solche Formen findet keine
@@ -305,7 +310,7 @@ for (const [key, list] of Object.entries({
   wochentag: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Sábado', 'Domingo'],
   beschreiben: ['Primero foto es un cicleta', 'Y un segunda foto es no cicleta', 'Bicicleta',
     'La vida de la noche'],
-  song: ['La gente está muy loca', 'Muy loca', 'Muy caliente', 'Bailar', 'Bailando',
+  song: ['Feliz Navidad', 'Próspero año y felicidad', 'La gente está muy loca', 'Muy loca', 'Muy caliente', 'Bailar', 'Bailando',
     'Gente', 'Muy', 'Noche'],
 })) for (const w of list) KAT_OF[w.toLowerCase()] = key;
 

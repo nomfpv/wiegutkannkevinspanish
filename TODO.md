@@ -77,14 +77,10 @@ Suggested order: **A → C → B → D**. A and C fix problems, B is optional im
 
 ## C. Protect the data
 
-- [ ] **17. Never lose verdicts** (`scripts/scan-podcast.mjs`).
-  - It scans 90 episodes by default but rewrites the whole hits file, so older episodes and their verdicts are lost. Until this is fixed, always pass a `--limit` above the number of episodes, and back up `scripts/data/podcast-hits.json` first.
-  - A failed subtitle download also drops that episode's hits.
-  - If the old file can't be read, every hit silently becomes "auto". Abort instead.
-  - `build-data.mjs` also defaults to 90 episodes, and counts without any speaker check if the file can't be read. Abort there too.
-- [ ] **18. Match verdicts by time and text.** The key is "nth occurrence of the word", so one new hit can move verdicts to the wrong spot. A draft matched 305 of 305 hits on the existing data, but was never tested on a real rescan.
-- [ ] **19. Subtitle cache.** It was in the temp folder (`kevin-es-cache`) and is gone, so all 240 episodes must be downloaded again. Move it to a permanent, git-ignored folder, retry failed downloads, and detect damaged files over 500 bytes.
-- [ ] **20. Tests and checks.** There are no tests. `audit-clips.mjs` and `audit-fuzzy.mjs` pass without a cache; the fuzzy one even says it checked 240 episodes. Make them fail.
+- [x] **17. Never lose verdicts** (`scripts/scan-podcast.mjs`). All episodes by default, `--limit` leaves the rest of the file alone, failed downloads keep the old hits, an unreadable file aborts both scripts.
+- [x] **18. Match verdicts by time and text** (`scripts/lib/urteile.mjs`). Verdicts that no longer find their spot are kept under `verwaist`.
+- [ ] **19. Subtitle cache.** Half-loaded subtitles are now rejected and missing ones retried (`scripts/lib/folgen.mjs`). Still open: on Windows the cache lives in the temp folder and can disappear.
+- [ ] **20. Tests and checks.** `npm test` covers verdicts and the cache, nothing else. `audit-clips.mjs` and `audit-fuzzy.mjs` pass without a cache; the fuzzy one even says it checked 240 episodes. Make them fail.
 - [ ] **21. One subtitle parser.** Counting uses `toPlainText`, reviewing uses `toWordTimes`, so they can disagree.
 - [ ] **22. One release command** for build, share image, checks and deploy. Also limit `npm run serve` to `127.0.0.1` (`scripts/serve.mjs:66`): it's open to the network and serves the whole project folder, including `DEPLOY.md`.
 

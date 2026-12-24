@@ -14,6 +14,7 @@
     "extract": "node scripts/extract.mjs",
     "og": "node scripts/og.mjs",
     "zitate": "node scripts/build-zitate.mjs",
+    "test": "node --test scripts/test/wochenlauf.test.mjs",
     "luecken": "node scripts/build-luecken.mjs"
   },
   "dependencies": {
