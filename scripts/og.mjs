@@ -8,15 +8,13 @@
  *
  * Gerendert wird mit dem Edge, der ohnehin auf dem Rechner liegt, also ohne
  * zusätzliche Abhängigkeit. Der Bildschirm dieses Rechners ist auf 125 %
- * gestellt; headless Edge legt die Seite deshalb breiter aus, als es
- * fotografiert (siehe messeSkalierung). Der Faktor wird gemessen, nicht
- * geraten, und die Karte per transform genau so weit hochskaliert.
+ * gestellt; der feste Skalierungsfaktor 1 hält das aus dem Bild heraus.
  */
 import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 
@@ -37,42 +35,39 @@ function edgePfad() {
 
 const grundflaggen = (profil) => [
   '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
-  '--force-prefers-reduced-motion', `--user-data-dir=${profil}`,
+  '--force-prefers-reduced-motion', '--force-device-scale-factor=1', '--no-first-run', `--user-data-dir=${profil}`,
 ];
 
-/* Wie viele CSS-Pixel breit legt der Browser aus, wenn wir N Pixel Fenster
-   verlangen? Auf einem Bildschirm ohne Skalierung ist das 1. */
-async function messeSkalierung(edge, arbeit, breite) {
-  const probe = join(arbeit, 'probe.html');
-  await writeFile(probe, '<!doctype html><meta charset="utf-8"><script>document.title="B:"+window.innerWidth</script>');
-  const { stdout } = await run(
-    edge,
-    [...grundflaggen(join(arbeit, 'profil')), `--window-size=${breite},400`, '--dump-dom', pathToFileURL(probe).href],
-    { maxBuffer: 32 * 1024 * 1024 }
-  );
-  const treffer = stdout.match(/B:(\d+)/);
-  if (!treffer) return 1;
-  return Number(treffer[1]) / breite;
-}
-
+/* Edge gibt die Arbeit an einen Hintergrundprozess ab und kehrt sofort zurück.
+   Deshalb zählt nicht das Prozessende, sondern das fertige Bild: erst daneben
+   aufnehmen, warten bis es vollständig ist, dann an seinen Platz kopieren.
+   Früher galt ein altes Bild am Zielort als Erfolg. */
 async function schiessen(edge, arbeit, html, ziel, breite, hoehe) {
-  const datei = join(arbeit, 'karte.html');
+  const name = basename(ziel, '.png');
+  const datei = join(arbeit, `${name}.html`), bild = join(arbeit, `${name}.png`);
   await writeFile(datei, html, 'utf8');
   await run(
     edge,
     [
-      ...grundflaggen(join(arbeit, 'profil')),
+      ...grundflaggen(join(arbeit, `profil-${name}`)),
       `--window-size=${breite},${hoehe}`,
       '--virtual-time-budget=6000',
-      `--screenshot=${ziel}`,
+      `--screenshot=${bild}`,
       pathToFileURL(datei).href,
     ],
     { maxBuffer: 32 * 1024 * 1024 }
-  ).catch((e) => {
-    /* Edge meldet auch bei Erfolg auf stderr; nur ein fehlendes Bild ist ein Fehler. */
-    if (!existsSync(ziel)) throw e;
-  });
-  if (!existsSync(ziel)) throw new Error(`Kein Bild geschrieben: ${ziel}`);
+  ).catch(() => { /* Edge meldet auch bei Erfolg Fehler; es zählt das Bild. */ });
+  for (let i = 0; i < 120; i++) {
+    const png = await readFile(bild).catch(() => null);
+    if (png && png.includes('IEND')) {
+      const b = png.readUInt32BE(16), h = png.readUInt32BE(20);
+      if (b !== breite || h !== hoehe) throw new Error(`${name}.png ist ${b}x${h} statt ${breite}x${hoehe}`);
+      await writeFile(ziel, png);
+      return;
+    }
+    await new Promise((ok) => setTimeout(ok, 250));
+  }
+  throw new Error(`Kein Bild nach 30 Sekunden: ${ziel}`);
 }
 
 /* --------------------------------------------------------------- Karte ---- */
@@ -80,7 +75,7 @@ async function schiessen(edge, arbeit, html, ziel, breite, hoehe) {
 /* Dunkel gehalten: In Discord und WhatsApp liegt die Vorschau meist auf hellem
    Grund, eine dunkle Karte setzt sich davon ab. Die Farben sind die
    Dark-Mode-Token der Seite, damit Bild und Seite dasselbe Stück bleiben. */
-function ogKarte(d, skala) {
+function ogKarte(d) {
   return `<!doctype html><html lang="de"><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -89,7 +84,6 @@ function ogKarte(d, skala) {
   html, body { background: #0c0d0f; overflow: hidden }
   .karte {
     position: relative; width: 1200px; height: 630px; overflow: hidden;
-    transform: scale(${skala}); transform-origin: top left;
     background: #0c0d0f; color: #edeef1;
     font-family: "Schibsted Grotesk", "Segoe UI", sans-serif;
     display: flex; flex-direction: column; justify-content: space-between;
@@ -139,13 +133,13 @@ function ogKarte(d, skala) {
    rechnet ein größeres Symbol ohnehin herunter. */
 const ICON = 512;
 
-function iconKarte(skala) {
+function iconKarte() {
   return `<!doctype html><html lang="de"><meta charset="utf-8">
 <style>
   * { margin: 0; padding: 0 }
   html, body { background: #18181b; overflow: hidden }
   .k {
-    width: ${ICON}px; height: ${ICON}px; transform: scale(${skala}); transform-origin: top left;
+    width: ${ICON}px; height: ${ICON}px;
     background: #18181b; color: #fff; display: grid; place-items: center;
     font-family: "Segoe UI", system-ui, sans-serif; font-size: 272px; font-weight: 700;
     letter-spacing: -12px;
@@ -200,16 +194,14 @@ const edge = edgePfad();
 const arbeit = await mkdtemp(join(tmpdir(), 'kevin-og-'));
 
 try {
-  const skala = await messeSkalierung(edge, arbeit, 1200);
-  console.log(`  Bildschirmskalierung gemessen: ${skala.toFixed(3)}`);
-
-  await schiessen(edge, arbeit, ogKarte(d, skala), join(root, 'og.png'), 1200, 630);
+  await schiessen(edge, arbeit, ogKarte(d), join(root, 'og.png'), 1200, 630);
   console.log('  og.png                1200x630');
 
-  await schiessen(edge, arbeit, iconKarte(skala), join(root, 'apple-touch-icon.png'), ICON, ICON);
+  await schiessen(edge, arbeit, iconKarte(), join(root, 'apple-touch-icon.png'), ICON, ICON);
   console.log(`  apple-touch-icon.png  ${ICON}x${ICON}`);
 
   console.log(`  index.html            ${(await metaSchreiben(d)) ? 'Meta-Block aktualisiert' : 'Meta-Block war aktuell'}`);
 } finally {
-  await rm(arbeit, { recursive: true, force: true });
+  /* Edge haelt sein Profil nach dem Beenden noch kurz fest. */
+  await rm(arbeit, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 }).catch(() => {});
 }
