@@ -77,7 +77,7 @@ Abbildungen und Tabellen stehen in `<Tafel>` (`src/lib/ui.jsx`, Klasse `.tafel`)
 
 ### Weihnachtsausgabe
 
-`src/lib/weihnacht.jsx`: Lichterkette unter der Kopfzeile, Mütze auf der Wortmarke, Schnee im Hero und auf den Linien der Tafeln, Tannen über dem Fußbereich, „Weihnachtsausgabe" im Berichtskopf und die Sonderauswertung Dezember, gerechnet aus den Folgen. Hängt am Datum des Besuchers (1. Dezember bis 6. Januar) und verschwindet von selbst. Nur hier sind Farben neben dem Akzent erlaubt. Bei reduzierter Bewegung steht die Kette still und der Schnee entfällt.
+`src/lib/weihnacht.jsx`: Lichterkette unter der Kopfzeile, Mütze auf der Wortmarke, fallender Schnee im Hero (nirgends liegender Schnee: ausprobiert und verworfen), Tannen über dem Fußbereich, „Weihnachtsausgabe" im Berichtskopf und die Sonderauswertung Dezember, gerechnet aus den Folgen. Hängt am Datum des Besuchers (1. Dezember bis 6. Januar) und verschwindet von selbst. Nur hier sind Farben neben dem Akzent erlaubt. Bei reduzierter Bewegung steht die Kette still und der Schnee entfällt.
 
 ## Components
 

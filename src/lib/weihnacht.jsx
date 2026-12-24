@@ -1,6 +1,6 @@
 /* Weihnachtsausgabe: Lichterkette unter der Kopfzeile, Mütze auf der Wortmarke,
-   Schnee auf der Startseite und auf den Linien der Tafeln, Tannen über dem
-   Fußbereich, dazu die Sonderauswertung Dezember in Home.jsx. Der Text bleibt
+   fallender Schnee auf der Startseite, Tannen über dem Fußbereich,
+   dazu die Sonderauswertung Dezember in Home.jsx. Der Text bleibt
    trocken, die Zahlen bleiben echt.
 
    Hängt am Datum des Besuchers und verschwindet nach dem 6. Januar von selbst;
@@ -11,9 +11,6 @@
 export function istWeihnachtszeit(d = new Date()) {
   return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
 }
-
-/* Schaltet die reinen CSS-Teile frei (Schneehauben, siehe index.html). */
-document.documentElement.classList.toggle('weihnacht', istWeihnachtszeit());
 
 /* Sitzt schief auf dem k der Wortmarke. Das Elternelement ist `relative`. */
 export function Muetze() {
@@ -37,12 +34,7 @@ const baum = ([x, h, b]) => {
   const l = (t, w) => `L${x - b * w * 0.5} ${o + h * t} L${x - b * w} ${o + h * t}`;
   return `M${x} ${o} ${s(0.36, 0.55)} ${s(0.64, 0.8)} L${x + b} ${o + h * 0.92} L${x + 1.5} ${o + h * 0.92} V50 H${x - 1.5} V${o + h * 0.92} L${x - b} ${o + h * 0.92} L${x - b * 0.4} ${o + h * 0.64} L${x - b * 0.8} ${o + h * 0.64} L${x - b * 0.275} ${o + h * 0.36} L${x - b * 0.55} ${o + h * 0.36} Z`;
 };
-const spitze = ([x, h, b]) => {
-  const o = 50 - h;
-  return `M${x} ${o} L${x + b * 0.36} ${o + h * 0.235} L${x + b * 0.12} ${o + h * 0.19} L${x - b * 0.08} ${o + h * 0.26} L${x - b * 0.36} ${o + h * 0.235} Z`;
-};
 const WALD = BAEUME.map(baum).join('');
-const SPITZEN = BAEUME.map(spitze).join('');
 
 export function Tannen() {
   if (!istWeihnachtszeit()) return null;
@@ -51,7 +43,6 @@ export function Tannen() {
       {STUECKE.map((i) => (
         <svg key={i} width="320" height="50" viewBox="0 0 320 50" className="shrink-0">
           <path d={WALD} fill="rgb(var(--tanne))" />
-          <path d={SPITZEN} fill="rgb(var(--schnee-fest))" />
         </svg>
       ))}
     </div>
