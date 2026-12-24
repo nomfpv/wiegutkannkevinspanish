@@ -113,6 +113,13 @@ function useYouTube(onStatus) {
 
   useEffect(() => {
     let abgebrochen = false;
+    /* Ohne destroy() blieb bei jedem Seitenwechsel ein kompletter Player samt
+       Listenern im Speicher zurück. */
+    const aufraeumen = () => {
+      abgebrochen = true;
+      try { player.current?.destroy(); } catch { /* war noch nicht fertig geladen */ }
+      player.current = null;
+    };
     function erzeugen() {
       if (abgebrochen || player.current) return;
       player.current = new window.YT.Player('yt-soundboard', {
@@ -128,7 +135,7 @@ function useYouTube(onStatus) {
         },
       });
     }
-    if (window.YT && window.YT.Player) { erzeugen(); return () => { abgebrochen = true; }; }
+    if (window.YT && window.YT.Player) { erzeugen(); return aufraeumen; }
 
     const vorher = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = () => { if (typeof vorher === 'function') vorher(); erzeugen(); };
@@ -138,7 +145,7 @@ function useYouTube(onStatus) {
       s.src = 'https://www.youtube.com/iframe_api';
       document.head.appendChild(s);
     }
-    return () => { abgebrochen = true; };
+    return aufraeumen;
   }, []);
 
   return { bereit, player };
@@ -190,7 +197,7 @@ export default function Soundboard() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12 lg:py-16">
+    <div className="mx-auto max-w-6xl px-6 py-12 lg:py-16">
       <div data-reveal className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
         <h1 className="text-balance font-semibold t-h2 text-ink">Soundboard</h1>
         <p className="font-mono t-label text-ink-soft">{CLIPS.length} Aufnahmen · {clipsProWort.size} Wörter</p>
@@ -202,8 +209,9 @@ export default function Soundboard() {
       {/* Statusleiste. Der Player ist auf Briefmarkengröße geschrumpft und ohne
           Bedienelemente — man klickt ihn nicht an, er zeigt nur die Quelle.
           Ganz ausblenden geht nicht, das verbieten YouTubes Bedingungen. */}
-      <div data-reveal className="sticky top-14 z-30 mt-8 flex items-center gap-4 surface p-3 backdrop-blur">
-        <div className="aspect-video w-40 shrink-0 overflow-hidden rounded-lg bg-cloud sm:w-56">
+      {/* Wann die Leiste klebt, steht in index.html unter „Klebende Leisten". */}
+      <div data-reveal data-aktiv={aktiv || blockiert ? '' : undefined} className="player-leiste z-30 mt-8 flex items-center gap-4 surface p-3 backdrop-blur">
+        <div className="player-bild aspect-video shrink-0 overflow-hidden rounded-lg bg-cloud">
           <div id="yt-soundboard" className="h-full w-full" />
         </div>
         <div className="min-w-0 flex-1">
@@ -247,7 +255,7 @@ export default function Soundboard() {
                   /* Ganze Sätze über zwei Rasterspalten: In einer 190px-Spalte
                      wurden sie abgeschnitten, und ein abgeschnittener Satz ist
                      genau das Gegenteil von dem, was ein Soundboard zeigen soll. */
-                  className={'group rounded-xl border p-3 text-left transition-colors '
+                  className={'group rounded-xl border text-left transition-colors '
                     + (istSatz(w.es) ? 'sm:col-span-2 ' : '')
                     + (spieltGerade ? 'border-apple bg-apple/10' : 'border-hair bg-card hover:border-ink-soft/40')}
                 >
@@ -255,16 +263,20 @@ export default function Soundboard() {
                     type="button"
                     onClick={() => spiele(w.es, w.ersteIdx)}
                     disabled={!bereit}
-                    className="flex w-full items-baseline gap-2 text-left disabled:opacity-50"
-                    aria-label={`„${w.es}" abspielen`}
+                    /* Wort, Übersetzung und der ganze Rand drumherum spielen ab.
+                       Vorher war nur die oberste Textzeile ein Knopf. */
+                    className="block w-full rounded-xl p-3 pb-1 text-left disabled:opacity-50"
+                    aria-label={`„${w.es}" abspielen, ${w.de}`}
                   >
+                    <span className="flex items-baseline gap-2">
                     <span lang="es" className="min-w-0 flex-1 text-pretty t-ui font-medium leading-snug text-ink">{w.es}</span>
                     <svg className={'h-3.5 w-3.5 shrink-0 ' + (spieltGerade ? 'text-apple' : 'text-ink-soft group-hover:text-ink')}
                       viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                    </span>
+                    <span className="mt-0.5 block t-meta leading-snug text-ink-soft">{w.de}</span>
                   </button>
-                  <p className="mt-0.5 t-meta leading-snug text-ink-soft">{w.de}</p>
 
-                  <dl className="mt-2 space-y-1">
+                  <dl className="space-y-1 px-3 pb-3 pt-1">
                     {w.folgen.map((f) => (
                       <div key={f.folge} className="flex items-center gap-1.5">
                         <dt className="w-10 shrink-0 font-mono t-label tabular-nums text-ink-soft">#{f.folge}</dt>

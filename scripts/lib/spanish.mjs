@@ -362,7 +362,7 @@ for (const [canon, { de, tier = 'real', aliases = [] }] of Object.entries(LEX)) 
   for (const a of aliases) CANON.set(a.toLowerCase(), canon);
 }
 /* Phrasen: [kanonisch, [alle Schreibweisen klein], de, tier] */
-const PHRASE_LIST = Object.entries(PHRASES).map(([canon, { de, tier = 'real', aliases = [] }]) => {
+export const PHRASE_LIST = Object.entries(PHRASES).map(([canon, { de, tier = 'real', aliases = [] }]) => {
   const key = canon.toLowerCase();
   ES_DE[key] = de;
   TIER.set(key, tier);

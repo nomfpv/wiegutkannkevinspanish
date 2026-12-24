@@ -51,7 +51,7 @@ Die Überschriftstufen sind `clamp()`, wachsen also stufenlos mit dem Fenster st
 
 ## Layout & Spacing
 
-- Container `max-w-6xl` / `max-w-3xl` (prose) centered, `px-6`. Generous section padding (`py-16`–`py-28`).
+- One outer container everywhere: `max-w-6xl`, centered, `px-6`, so the left edge never jumps between sections or pages. Narrow the text inside it, not the container. Generous section padding (`py-16`–`py-28`).
 - 2-col hero (headline + data card) collapses to 1-col; grid items carry `min-w-0` to prevent overflow.
 - Rhythm via alternating `bg` / `cloud` sections and hairline dividers. Cards are used only where they're the right affordance (data card, word list, import panel) — no repeated identical card grids.
 
@@ -71,11 +71,20 @@ Eine Karte war früher eine 1px-Linie um einen Kasten, also ein Drahtgitter. Dam
 - Knöpfe: der Hover war `opacity: .86`, der billigste aller Zustände — die Fläche wird durchsichtig und nimmt die Farbe des Hintergrunds an, statt eine eigene zu haben. Jetzt mischt `color-mix(in oklab, …)` echte Farbe, der Schatten trägt die Bewegung (heben beim Überfahren, aufsetzen beim Drücken).
 - Unter `prefers-reduced-motion` entfallen alle Verschiebungen, die Farb- und Schattenwechsel bleiben — sonst fehlt die Rückmeldung ganz.
 
+### Tafeln (Berichtsstil)
+
+Abbildungen und Tabellen stehen in `<Tafel>` (`src/lib/ui.jsx`, Klasse `.tafel`): 2px Linie in `ink` oben, feine Linie unten, keine Karte, kein Schatten. Kopf mit Nummer und Titel, Fuß mit Quelle. Die Nummern laufen über alle Seiten durch: Abb. 1–3 und Tab. 1–2 auf der Übersicht, Tab. 3–4 im Wortschatz, Abb. 4 bei den Folgen. `.surface` bleibt für Bedienflächen wie den Player.
+
+### Weihnachtsausgabe
+
+`src/lib/weihnacht.jsx`: Lichterkette unter der Kopfzeile, Mütze auf der Wortmarke, Schnee im Hero und auf den Linien der Tafeln, Tannen über dem Fußbereich, „Weihnachtsausgabe" im Berichtskopf und die Sonderauswertung Dezember, gerechnet aus den Folgen. Hängt am Datum des Besuchers (1. Dezember bis 6. Januar) und verschwindet von selbst. Nur hier sind Farben neben dem Akzent erlaubt. Bei reduzierter Bewegung steht die Kette still und der Schnee entfällt.
+
 ## Components
 
 - **Buttons** (`.btn` in `index.html`): `.btn-primary` = ink-inverted (`bg-ink text-bg`, black/white per theme, always AA) — the primary action; `.btn-secondary` = `bg-card` + hairline. Sizes `.btn-lg` / `.btn-sm`. Rectangular ink buttons for in-form CTAs (import).
 - **Mastery bars:** hairline track (`overflow-hidden rounded-full`) + accent fill animated with `transform: scaleX(var(--s))` (no width animation). Flat right cap, clipped-round left.
-- **Growth chart:** inline theme-aware SVG (`GrowthChart`) — accent line + 9% area fill, mono axis, current value annotated on the last point.
+- **Growth chart:** inline theme-aware SVG (`ProgressChart`), drawn in real pixels so axis labels never shrink. Accent line + 9% area fill. Episodes before the first word are compressed into a grey strip with an axis break. Works by hover, tap, drag and keyboard (`role="slider"`).
+- **A1 field:** 500 squares, one per word, filled in the accent. Emptiness is the message, so no bar.
 - **Word list:** bordered container of hairline-divided rows (word · translation · bar · status word · %). Status is text, never colour-only.
 - **Login modal / Locked gate:** the extras (Mini-Test, Anki-Import) are gated behind a client-side Papaplatte login; public users see stats only.
 - Focus: global `:focus-visible` outline in the accent.

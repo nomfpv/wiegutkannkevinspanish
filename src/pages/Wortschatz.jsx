@@ -1,9 +1,10 @@
-import { useReveal, quelle } from '../lib/ui';
+import { useReveal, Tafel } from '../lib/ui';
 import { WennEier, ReezeAbschnitt } from '../lib/EierAbschnitte';
 import {
   KATEGORIEN, LEHN_WORDS, LEHN_MENTIONS, STAND, EPISODES,
   WORD_COUNT, REAL_MENTIONS, MEHRFACH, KANAL, REAL_WORDS,
 } from '../lib/data';
+import { LUECKEN } from '../lib/luecken';
 
 /* Dicht statt geschwätzig: alle Wörter sofort sichtbar, Erklärungen stecken in
    <details> und stören nur, wenn man sie aufklappt. Die früheren Fließtexte
@@ -41,7 +42,7 @@ function Wort({ w }) {
 export default function Wortschatz() {
   useReveal();
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12 lg:py-16">
+    <div className="mx-auto max-w-6xl px-6 py-12 lg:py-16">
       <div data-reveal className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
         <h1 className="text-balance font-semibold t-h2 text-ink">
           Wortschatz
@@ -54,22 +55,23 @@ export default function Wortschatz() {
       </div>
 
       {/* Alles auf einen Blick: Gruppen nebeneinander, nicht untereinander. */}
-      <div data-reveal className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      <Tafel nr="Tab. 3" className="mt-8" titel="Gezählter Bestand" rechts={`${WORD_COUNT} Einträge`}>
+      <div className="mt-6 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {KATEGORIEN.map((k) => (
           <section key={k.key} className="min-w-0 break-inside-avoid">
-            <h2 className="flex items-baseline justify-between gap-2 pb-1 t-meta font-semibold uppercase tracking-wide text-ink">
+            <h3 className="flex items-baseline justify-between gap-2 pb-1 t-meta font-semibold uppercase tracking-wide text-ink">
               {k.label}
               <span className="font-mono t-label font-normal normal-case text-ink-soft">{k.words.length}</span>
-            </h2>
+            </h3>
             <ul>{k.words.map((w) => <Wort key={w.es} w={w} />)}</ul>
           </section>
         ))}
 
         <section className="min-w-0">
-          <h2 className="flex items-baseline justify-between gap-2 pb-1 t-meta font-semibold uppercase tracking-wide text-ink-soft">
+          <h3 className="flex items-baseline justify-between gap-2 pb-1 t-meta font-semibold uppercase tracking-wide text-ink-soft">
             Lehnwörter
             <span className="font-mono t-label font-normal normal-case text-ink-soft">zählen nicht</span>
-          </h2>
+          </h3>
           <ul>
             {LEHN_WORDS.map((w) => (
               <li key={w.es} className="flex items-baseline justify-between gap-3 border-t border-hair py-2">
@@ -80,6 +82,26 @@ export default function Wortschatz() {
           </ul>
         </section>
       </div>
+      </Tafel>
+
+      {/* Die Gegenrechnung. Erzeugt aus dem Suchwörterbuch, siehe
+          scripts/build-luecken.mjs: Es steht nur da, wonach gesucht wurde. */}
+      <Tafel nr="Tab. 4" className="mt-14" titel="Nicht belegt" rechts={`${LUECKEN.length} Einträge`}>
+        <p className="mt-2 max-w-[62ch] t-meta text-ink-soft">
+          Gesucht in {EPISODES} Folgen, von Kevin nicht gefunden.
+        </p>
+        <ul className="mt-4 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {LUECKEN.map((l) => (
+            <li key={l.es} className="flex items-baseline justify-between gap-3 border-t border-hair py-2">
+              <span className="min-w-0">
+                <span lang="es" className="t-ui font-medium text-ink">{l.es}</span>
+                <span className="ml-2 t-meta text-ink-soft">{l.de}</span>
+              </span>
+              <span className="shrink-0 font-mono t-label tabular-nums text-ink-soft">0×</span>
+            </li>
+          ))}
+        </ul>
+      </Tafel>
 
       <WennEier><ReezeAbschnitt /></WennEier>
 

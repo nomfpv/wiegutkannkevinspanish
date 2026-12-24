@@ -76,3 +76,30 @@ export function go(route) {
 export function quelle(w) {
   return w.folge ? `Folge #${w.folge}` : 'YouTube';
 }
+
+/* Eine Abbildung oder Tabelle im Berichtsstil: kräftige Linie oben, feine unten,
+   Nummer und Titel im Kopf, Quelle am Fuß. Die Nummern laufen über alle Seiten
+   durch, damit man „Abb. 3" zitieren kann, ohne die Seite dazuzusagen. */
+export function Tafel({ nr, titel, rechts, quelle: q, ebene: H = 'h2', className = '', children }) {
+  return (
+    <figure data-reveal className={'tafel min-w-0 ' + className}>
+      <figcaption className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <H className="flex items-baseline gap-3 t-ui font-semibold text-ink">
+          <span className="shrink-0 font-mono t-label font-normal text-ink-soft">{nr}</span>
+          {titel}
+        </H>
+        {rechts && <span className="font-mono t-label text-ink-soft">{rechts}</span>}
+      </figcaption>
+      {children}
+      {q && <p className="mt-5 font-mono t-label text-ink-soft">Quelle: {q}</p>}
+    </figure>
+  );
+}
+
+/* Springt innerhalb der Seite. Weich, außer der Besucher hat Bewegung abbestellt. */
+export function springeZu(id, block = 'start') {
+  const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById(id)?.scrollIntoView({ behavior: ruhig ? 'instant' : 'smooth', block });
+}
+
+export const anzahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;

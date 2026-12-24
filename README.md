@@ -48,6 +48,7 @@ npm run serve      # zero-dependency static server (PORT overrides)
 
 npm run og         # share image, icons, meta (after every data pass)
 npm run zitate     # verbatim quotes → src/lib/zitate.js
+npm run luecken    # searched but never found → src/lib/luecken.js (part of build)
 npm run extract    # one episode: -- <url | file.vtt> [--folge N]
 ```
 

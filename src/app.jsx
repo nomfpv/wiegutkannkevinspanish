@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 
 /* ══ AUSGEBLENDET ══════════════════════════════════════════════════════════
@@ -19,6 +19,7 @@ import Soundboard from './pages/Soundboard';
 // import Anki from './pages/Anki';                            // AUSGEBLENDET
 import { getTheme, setTheme } from './lib/theme';
 import { EierEbene, EierSchalter } from './lib/Ostereier';
+import { Lichterkette, Muetze, Tannen } from './lib/weihnacht';
 // import { isAuthed, login, logout } from './lib/auth';        // AUSGEBLENDET
 
 const ROUTES = [
@@ -36,17 +37,50 @@ function currentKey() {
   return h || 'home';
 }
 
+/* Scrollposition je Verlaufseintrag.
+
+   Der Browser stellt sie bei Hash-Routen nicht zuverlässig wieder her: Er
+   scrollt, bevor React die Seite gezeichnet hat, und die ist dann noch zu kurz.
+   Deshalb trägt jeder Eintrag im Verlauf eine eigene Kennung. Hat der Eintrag
+   beim Wechsel schon eine, kam der Besucher über Zurück oder Vor und landet dort,
+   wo er war. Hat er keine, ist es ein neuer Aufruf und die Seite beginnt oben.
+   sessionStorage hält die Positionen über ein Neuladen hinweg. */
+const POSITIONEN_KEY = 'kevin.es.scroll';
+let positionen = {};
+try { positionen = JSON.parse(sessionStorage.getItem(POSITIONEN_KEY)) || {}; } catch { /* dann eben ohne */ }
+let eintrag = null;
+
+/* Liefert die gemerkte Position, 0 bei einem neuen Eintrag. */
+function betreteEintrag() {
+  eintrag = window.history.state?.eintrag;
+  if (eintrag) return positionen[eintrag] || 0;
+  eintrag = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  window.history.replaceState({ ...window.history.state, eintrag }, '');
+  return 0;
+}
+window.history.scrollRestoration = 'manual';
+const START = { key: currentKey(), y: betreteEintrag() };
+
 function useHashRoute() {
-  const [key, setKey] = useState(currentKey);
+  const [ansicht, setAnsicht] = useState(START);
   useEffect(() => {
-    const onChange = () => {
-      setKey(currentKey());
-      window.scrollTo({ top: 0, behavior: 'auto' });
+    const onChange = () => setAnsicht({ key: currentKey(), y: betreteEintrag() });
+    const merken = () => { positionen[eintrag] = Math.round(window.scrollY); };
+    const sichern = () => {
+      try { sessionStorage.setItem(POSITIONEN_KEY, JSON.stringify(positionen)); } catch { /* dann eben ohne */ }
     };
     window.addEventListener('hashchange', onChange);
-    return () => window.removeEventListener('hashchange', onChange);
+    window.addEventListener('scroll', merken, { passive: true });
+    window.addEventListener('pagehide', sichern);
+    return () => {
+      window.removeEventListener('hashchange', onChange);
+      window.removeEventListener('scroll', merken);
+      window.removeEventListener('pagehide', sichern);
+    };
   }, []);
-  return key;
+  /* Erst nach dem Zeichnen der neuen Seite, und ohne sichtbare Fahrt. */
+  useLayoutEffect(() => { window.scrollTo({ top: ansicht.y, behavior: 'instant' }); }, [ansicht]);
+  return ansicht.key;
 }
 
 /* ---------- Theme toggle (Light / Dark) ---------- */
@@ -161,7 +195,8 @@ function Nav({ activeKey }) {   // AUSGEBLENDET: authed, onLoginClick, onLogout
   return (
     <header className="sticky top-0 z-50 border-b border-hair/70 bg-card/80 backdrop-blur-xl">
       <div className="mx-auto flex h-12 max-w-6xl items-center justify-between px-6">
-        <a href="#/" className="t-ui font-semibold tracking-tight text-ink">
+        <a href="#/" className="relative t-ui font-semibold tracking-tight text-ink">
+          <Muetze />
           kevin<span className="text-ink-soft">.es</span>
         </a>
 
@@ -243,7 +278,8 @@ function DiscordTag({ name }) {
 
 function Footer() {
   return (
-    <footer className="border-t border-hair bg-cloud">
+    <footer className="relative border-t border-hair bg-cloud">
+      <Tannen />
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-6 py-10 sm:flex-row">
         <span className="t-meta font-semibold text-ink">
           kevin.<span className="text-ink-soft">es</span>
@@ -292,7 +328,8 @@ function App() {
   return (
     <>
       <Nav activeKey={route.key} />
-      <main>
+      <main className="relative">
+        <Lichterkette />
         <div key={route.key} className="page-in">
           <Page />
         </div>

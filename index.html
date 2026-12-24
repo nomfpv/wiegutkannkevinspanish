@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="scroll-smooth">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,7 +43,7 @@
        Vorher standen hier: cdn.tailwindcss.com (407 kB Compiler, der das CSS
        bei JEDEM Seitenaufruf im Browser erzeugt hat) und zwei Verbindungen zu
        Google Fonts. Nicht von Hand aendern, styles.css wird ueberschrieben. -->
-  <link rel="stylesheet" href="styles.css?v=c161942603" />
+  <link rel="stylesheet" href="styles.css?v=bd76c00cc8" />
 
   <style>
     :root {
@@ -56,6 +56,10 @@
       --apple: 10 99 214;   /* link/data accent — AA as text on light */
       --ok: 22 143 74;
       --no: 200 45 45;
+      /* nur Weihnachtsausgabe */
+      --lampe: 224 160 32;
+      --tanne: 132 164 146;
+      --schnee-fest: 222 234 247;
 
       /* Elevation. Two layers per step: a tight contact shadow that anchors the
          edge, a wide soft one that lifts it. A single blurry shadow is what
@@ -74,6 +78,9 @@
       --apple: 96 165 255;  /* lighter accent — AA as text on dark */
       --ok: 61 214 106;
       --no: 255 99 92;
+      --lampe: 255 200 87;
+      --tanne: 38 62 50;
+      --schnee-fest: 226 234 244;
 
       /* Im Dunkeln trägt nicht der Schatten, sondern die Lichtkante: eine
          hauchdünne helle Linie an der Oberkante, als fiele Licht von oben. */
@@ -138,6 +145,29 @@
        Überfahren hebt, ohne dass man sie anklicken kann, lügt. */
     .surface-int { transition: box-shadow .28s cubic-bezier(.22,1,.36,.99), border-color .28s ease, transform .28s cubic-bezier(.22,1,.36,.99); }
     .surface-int:hover { box-shadow: var(--lift-2), var(--sheen); border-color: rgb(var(--ink-soft) / .38); transform: translateY(-2px); }
+
+    /* ── Tafeln ───────────────────────────────────────────────────────────────
+       Abbildungen und Tabellen sitzen nicht auf einer Karte, sondern zwischen
+       zwei Linien wie in einem gedruckten Bericht: oben kräftig, unten fein. */
+    .tafel { border-top: 2px solid rgb(var(--ink)); border-bottom: 1px solid rgb(var(--ink-soft) / .4); padding: .8rem 0 1.1rem; }
+
+    /* ── Klebende Leisten ─────────────────────────────────────────────────────
+       Kopfzeile und Soundboard-Player liegen über dem Inhalt. Ohne diesen Rand
+       scrollt der Browser ein per Tastatur angesteuertes Element genau darunter.
+       Auf niedrigen Bildschirmen klebt der Player nur, solange etwas läuft:
+       Dann muss man die Quelle sehen, sonst braucht die Liste den Platz. */
+    html { scroll-padding-top: 4rem; }
+    html:has(.player-leiste) { scroll-padding-top: 11.75rem; }
+    .player-leiste { position: sticky; top: 3.5rem; }
+    .player-bild { width: 10rem; }
+    @media (min-width: 640px) and (min-height: 700px) {
+      .player-bild { width: 14rem; }
+      html:has(.player-leiste) { scroll-padding-top: 14rem; }
+    }
+    @media (max-height: 699px) {
+      .player-leiste:not([data-aktiv]) { position: relative; top: 0; }
+      html:has(.player-leiste:not([data-aktiv])) { scroll-padding-top: 4rem; }
+    }
 
     /* ── Links ────────────────────────────────────────────────────────────────
        hover:underline schaltet die Linie hart an. Stattdessen liegt sie immer da,
@@ -208,7 +238,7 @@
     .dark .aurora { opacity: .42; }
     .aur-blob { position: absolute; width: 44rem; height: 44rem; border-radius: 9999px; filter: blur(80px); will-change: transform; }
     .aur-1 { top: -20rem; left: -10rem; background: radial-gradient(circle at 32% 32%, rgb(var(--apple) / .9), transparent 62%); animation: drift1 17s ease-in-out infinite; }
-    .aur-2 { top: -24rem; right: -8rem; background: radial-gradient(circle at 60% 40%, rgba(139, 92, 246, .85), transparent 62%); animation: drift2 21s ease-in-out infinite; }
+    .aur-2 { top: -24rem; right: -8rem; background: radial-gradient(circle at 60% 40%, rgb(var(--apple) / .7), transparent 62%); animation: drift2 21s ease-in-out infinite; }
     @keyframes drift1 { 0%,100% { transform: translate(-6%,-4%) scale(1); } 50% { transform: translate(12%,8%) scale(1.2); } }
     @keyframes drift2 { 0%,100% { transform: translate(6%,0) scale(1.1); } 50% { transform: translate(-10%,10%) scale(.92); } }
 
@@ -294,6 +324,45 @@
       .ei-lauf { animation: none; transform: translateX(48vw); }
     }
 
+    /* ── Weihnachtsausgabe (src/lib/weihnacht.jsx, 1. Dezember bis 6. Januar) ── */
+    .lichterkette { position: absolute; inset: 0 0 auto; z-index: 20; display: flex; height: 26px; overflow: hidden; pointer-events: none; }
+    @keyframes lampe { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    .lampe { animation: lampe 4s ease-in-out infinite; }
+    .schnee { position: absolute; inset: 0; overflow: hidden; pointer-events: none; --flocke: rgb(var(--apple) / .3); }
+    .dark .schnee { --flocke: rgb(255 255 255 / .5); }
+    /* Jede Flocke hängt am unteren Ende einer Säule in voller Höhe. So reicht eine
+       reine transform-Animation, egal wie hoch der Abschnitt ist. */
+    @keyframes schnee { from { transform: translate(0, -100%); } 50% { transform: translate(14px, -50%); } to { transform: translate(0, 8px); } }
+    .schnee i { position: absolute; top: 0; height: 100%; width: var(--g); animation: schnee 14s linear infinite; }
+    .schnee i::after { content: ''; position: absolute; bottom: 0; left: 0; width: var(--g); height: var(--g); border-radius: 9999px; background: var(--flocke); }
+    .schnee i.stern::after {
+      border-radius: 0;
+      -webkit-mask: var(--stern) center / contain no-repeat; mask: var(--stern) center / contain no-repeat;
+      --stern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath id='a' d='M12 1.5v21M9 4l3 3 3-3M9 20l3-3 3 3M2.9 6.75l18.2 10.5M3.6 10.6l4.1-1.1L6.6 5.4M20.4 13.4l-4.1 1.1 1.1 4.1M21.1 6.75L2.9 17.25M17.4 5.4l-1.1 4.1 4.1 1.1M6.6 18.6l1.1-4.1-4.1-1.1'/%3E%3C/svg%3E");
+    }
+
+    .muetze { position: absolute; left: -7px; top: -6px; transform: rotate(-16deg); pointer-events: none; }
+    .tannen { position: absolute; inset: auto 0 100%; display: flex; height: 50px; overflow: hidden; pointer-events: none; }
+
+    /* Schnee bleibt auf der kräftigen Linie der Tafeln und auf dem Knopf liegen. */
+    .weihnacht .tafel, .weihnacht .btn-primary { position: relative; }
+    .weihnacht .tafel::before {
+      content: ''; position: absolute; inset: auto 0 100%; height: 10px; margin-bottom: 2px; pointer-events: none;
+      background: rgb(var(--schnee-fest));
+      -webkit-mask: var(--haube) left bottom / 260px 10px repeat-x; mask: var(--haube) left bottom / 260px 10px repeat-x;
+      --haube: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='10' viewBox='0 0 260 10'%3E%3Cpath d='M0 10C6 5 14 6 20 4.5C30 1 40 3 48 3.5C58 .5 72 2 80 4C90 3 98 7 106 10ZM138 10C146 6.5 152 7 160 5C172 2 184 4.5 192 5.5C202 5 208 8 214 10Z'/%3E%3C/svg%3E");
+    }
+    .weihnacht .btn-primary::before {
+      content: ''; position: absolute; left: .7rem; right: .7rem; top: -5px; height: 14px; pointer-events: none;
+      background: rgb(var(--schnee-fest));
+      -webkit-mask: var(--haube) center / 100% 100% no-repeat; mask: var(--haube) center / 100% 100% no-repeat;
+      --haube: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 16' preserveAspectRatio='none'%3E%3Cpath d='M4 8C8 3 18 3 26 2.5C40 0 52 2 64 1.5C80 0 96 2.5 110 1.5C126 0 140 2 152 3C160 3.5 165 5 167 8C164 9 160 8.5 156 9.5C152 13 147 13 144 9.5C136 8 130 8.5 124 9C118 9 115 8 108 8.5C104 15 97 15 94 9C84 7.5 74 8.5 62 8C57 8 54 11.5 50 11.5C46 11.5 44 8 38 8C32 8.5 30 13.5 25 13.5C20 13.5 19 9 15 9C11 8.5 7 9 4 8Z'/%3E%3C/svg%3E");
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lampe { animation: none; }
+      .schnee { display: none; }
+    }
+
     /* Pegelanzeige im Soundboard, solange ein Wort läuft. */
     @keyframes pulseBar { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
     @media (prefers-reduced-motion: reduce) {
@@ -313,6 +382,6 @@
 <body>
   <!-- React mount point — app rendered by app.js (compiled from src/app.jsx via esbuild) -->
   <div id="root"></div>
-  <script src="app.js?v=6c892219e1"></script>
+  <script src="app.js?v=f72546caab"></script>
 </body>
 </html>
