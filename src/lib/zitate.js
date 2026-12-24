@@ -1,7 +1,7 @@
 /* Erzeugt von scripts/build-zitate.mjs — nicht von Hand ändern.
    95 Stellen im Wortlaut aus den Auto-Untertiteln, nur
-   Treffer, die belegt von Kevin stammen. Dazu 27 Wörter, die
-   belegt von Dominik oder einem Gast kamen. Stand: 2026-11-01T22:05:08.896Z. */
+   Treffer, die belegt von Kevin stammen. Dazu 28 Wörter, die
+   belegt von Dominik oder einem Gast kamen. Stand: 2026-12-24T12:16:56.471Z. */
 
 export const ZITATE = [
  {
@@ -1055,7 +1055,7 @@ export const REEZE = [
  {
   "es": "Bueno",
   "de": "gut",
-  "count": 6
+  "count": 7
  },
  {
   "es": "De",
@@ -1160,6 +1160,11 @@ export const REEZE = [
  {
   "es": "Domingo",
   "de": "Sonntag",
+  "count": 1
+ },
+ {
+  "es": "El",
+  "de": "der",
   "count": 1
  },
  {

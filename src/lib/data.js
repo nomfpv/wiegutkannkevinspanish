@@ -1,21 +1,21 @@
 /* Automatisch generiert von scripts/build-data.mjs
-   Stand: 1. November 2026
+   Stand: 24. Dezember 2026
    Channel: https://www.youtube.com/@edeltalkpodcast/videos
-   Reihenfolge: chronologisch (Folge 1 = älteste der 240 ausgewerteten).
+   Reihenfolge: chronologisch (Folge 1 = älteste der 247 ausgewerteten).
    WORDS/REAL_WORDS = echtes Spanisch (zählt). LEHN_WORDS = Essen-Lehnwörter (zählt nicht).
  */
 
-export const STAND = "1. November 2026";
-export const EPISODES = 240;
+export const STAND = "24. Dezember 2026";
+export const EPISODES = 247;
 
-export const WORD_COUNT = 69;
+export const WORD_COUNT = 73;
 export const LEHN_COUNT = 14;
-export const REAL_MENTIONS = 149;
-export const LEHN_MENTIONS = 111;
+export const REAL_MENTIONS = 175;
+export const LEHN_MENTIONS = 118;
 export const MAX_REAL = 12;
 export const MAX_LEHN = 24;
 export const MAX_COUNT = 12;
-export const TOTAL_MENTIONS = 149;
+export const TOTAL_MENTIONS = 175;
 
 export const WORDS = [
   {
@@ -31,7 +31,7 @@ export const WORDS = [
     "es": "Hola",
     "de": "Hallo",
     "folge": 347,
-    "count": 9,
+    "count": 11,
     "tier": "real",
     "kat": "gruss",
     "src": "podcast"
@@ -43,6 +43,24 @@ export const WORDS = [
     "count": 8,
     "tier": "real",
     "kat": "wochentag",
+    "src": "podcast"
+  },
+  {
+    "es": "La",
+    "de": "die",
+    "folge": 415,
+    "count": 7,
+    "tier": "real",
+    "kat": "baustein",
+    "src": "podcast"
+  },
+  {
+    "es": "Bailar",
+    "de": "tanzen",
+    "folge": 415,
+    "count": 6,
+    "tier": "real",
+    "kat": "song",
     "src": "podcast"
   },
   {
@@ -82,12 +100,30 @@ export const WORDS = [
     "src": "podcast"
   },
   {
+    "es": "Feliz Navidad",
+    "de": "frohe Weihnachten",
+    "folge": 434,
+    "count": 4,
+    "tier": "real",
+    "kat": "song",
+    "src": "podcast"
+  },
+  {
     "es": "Lunes",
     "de": "Montag",
     "folge": 403,
     "count": 4,
     "tier": "real",
     "kat": "wochentag",
+    "src": "podcast"
+  },
+  {
+    "es": "Para",
+    "de": "für",
+    "folge": 434,
+    "count": 4,
+    "tier": "real",
+    "kat": "baustein",
     "src": "podcast"
   },
   {
@@ -124,6 +160,33 @@ export const WORDS = [
     "count": 4,
     "tier": "real",
     "kat": "vorstellen",
+    "src": "podcast"
+  },
+  {
+    "es": "Adiós",
+    "de": "Tschüss",
+    "folge": 415,
+    "count": 3,
+    "tier": "real",
+    "kat": "gruss",
+    "src": "podcast"
+  },
+  {
+    "es": "Amigo",
+    "de": "Freund",
+    "folge": 339,
+    "count": 3,
+    "tier": "real",
+    "kat": "vokabel",
+    "src": "podcast"
+  },
+  {
+    "es": "Bailando",
+    "de": "tanzend",
+    "folge": 415,
+    "count": 3,
+    "tier": "real",
+    "kat": "song",
     "src": "podcast"
   },
   {
@@ -174,26 +237,6 @@ export const WORDS = [
     "src": "podcast"
   },
   {
-    "es": "Adiós",
-    "de": "Tschüss",
-    "folge": 415,
-    "count": 2,
-    "tier": "real",
-    "kat": "gruss",
-    "unsicher": true,
-    "src": "podcast"
-  },
-  {
-    "es": "Amigo",
-    "de": "Freund",
-    "folge": 339,
-    "count": 2,
-    "tier": "real",
-    "kat": "vokabel",
-    "unsicher": true,
-    "src": "podcast"
-  },
-  {
     "es": "Ayuda",
     "de": "Hilfe",
     "folge": 374,
@@ -203,22 +246,21 @@ export const WORDS = [
     "src": "podcast"
   },
   {
-    "es": "Bailando",
-    "de": "tanzend",
-    "folge": 415,
-    "count": 2,
-    "tier": "real",
-    "kat": "song",
-    "unsicher": true,
-    "src": "podcast"
-  },
-  {
     "es": "Bicicleta",
     "de": "Fahrrad",
     "folge": 415,
     "count": 2,
     "tier": "real",
     "kat": "beschreiben",
+    "src": "podcast"
+  },
+  {
+    "es": "Bienvenidos",
+    "de": "Willkommen",
+    "folge": 347,
+    "count": 2,
+    "tier": "real",
+    "kat": "gruss",
     "src": "podcast"
   },
   {
@@ -286,16 +328,6 @@ export const WORDS = [
     "src": "podcast"
   },
   {
-    "es": "La",
-    "de": "die",
-    "folge": 415,
-    "count": 2,
-    "tier": "real",
-    "kat": "baustein",
-    "unsicher": true,
-    "src": "podcast"
-  },
-  {
     "es": "Martes",
     "de": "Dienstag",
     "folge": 403,
@@ -348,24 +380,6 @@ export const WORDS = [
     "count": 1,
     "tier": "real",
     "kat": "vorstellen",
-    "src": "podcast"
-  },
-  {
-    "es": "Bailar",
-    "de": "tanzen",
-    "folge": 415,
-    "count": 1,
-    "tier": "real",
-    "kat": "song",
-    "src": "podcast"
-  },
-  {
-    "es": "Bienvenidos",
-    "de": "Willkommen",
-    "folge": 347,
-    "count": 1,
-    "tier": "real",
-    "kat": "gruss",
     "src": "podcast"
   },
   {
@@ -563,6 +577,15 @@ export const WORDS = [
     "src": "podcast"
   },
   {
+    "es": "Próspero año y felicidad",
+    "de": "„Ein gutes neues Jahr und viel Glück.\" (Liedzeile)",
+    "folge": 434,
+    "count": 1,
+    "tier": "real",
+    "kat": "song",
+    "src": "podcast"
+  },
+  {
     "es": "Quieres un café o un té",
     "de": "„Möchtest du einen Kaffee oder einen Tee?\"",
     "folge": 345,
@@ -615,6 +638,15 @@ export const WORDS = [
     "count": 1,
     "tier": "real",
     "kat": "vorstellen",
+    "src": "podcast"
+  },
+  {
+    "es": "Un",
+    "de": "ein",
+    "folge": 434,
+    "count": 1,
+    "tier": "real",
+    "kat": "baustein",
     "src": "podcast"
   },
   {
@@ -669,7 +701,7 @@ export const REAL_WORDS = [
     "es": "Hola",
     "de": "Hallo",
     "folge": 347,
-    "count": 9,
+    "count": 11,
     "tier": "real",
     "kat": "gruss",
     "src": "podcast"
@@ -681,6 +713,24 @@ export const REAL_WORDS = [
     "count": 8,
     "tier": "real",
     "kat": "wochentag",
+    "src": "podcast"
+  },
+  {
+    "es": "La",
+    "de": "die",
+    "folge": 415,
+    "count": 7,
+    "tier": "real",
+    "kat": "baustein",
+    "src": "podcast"
+  },
+  {
+    "es": "Bailar",
+    "de": "tanzen",
+    "folge": 415,
+    "count": 6,
+    "tier": "real",
+    "kat": "song",
     "src": "podcast"
   },
   {
@@ -720,12 +770,30 @@ export const REAL_WORDS = [
     "src": "podcast"
   },
   {
+    "es": "Feliz Navidad",
+    "de": "frohe Weihnachten",
+    "folge": 434,
+    "count": 4,
+    "tier": "real",
+    "kat": "song",
+    "src": "podcast"
+  },
+  {
     "es": "Lunes",
     "de": "Montag",
     "folge": 403,
     "count": 4,
     "tier": "real",
     "kat": "wochentag",
+    "src": "podcast"
+  },
+  {
+    "es": "Para",
+    "de": "für",
+    "folge": 434,
+    "count": 4,
+    "tier": "real",
+    "kat": "baustein",
     "src": "podcast"
   },
   {
@@ -762,6 +830,33 @@ export const REAL_WORDS = [
     "count": 4,
     "tier": "real",
     "kat": "vorstellen",
+    "src": "podcast"
+  },
+  {
+    "es": "Adiós",
+    "de": "Tschüss",
+    "folge": 415,
+    "count": 3,
+    "tier": "real",
+    "kat": "gruss",
+    "src": "podcast"
+  },
+  {
+    "es": "Amigo",
+    "de": "Freund",
+    "folge": 339,
+    "count": 3,
+    "tier": "real",
+    "kat": "vokabel",
+    "src": "podcast"
+  },
+  {
+    "es": "Bailando",
+    "de": "tanzend",
+    "folge": 415,
+    "count": 3,
+    "tier": "real",
+    "kat": "song",
     "src": "podcast"
   },
   {
@@ -812,26 +907,6 @@ export const REAL_WORDS = [
     "src": "podcast"
   },
   {
-    "es": "Adiós",
-    "de": "Tschüss",
-    "folge": 415,
-    "count": 2,
-    "tier": "real",
-    "kat": "gruss",
-    "unsicher": true,
-    "src": "podcast"
-  },
-  {
-    "es": "Amigo",
-    "de": "Freund",
-    "folge": 339,
-    "count": 2,
-    "tier": "real",
-    "kat": "vokabel",
-    "unsicher": true,
-    "src": "podcast"
-  },
-  {
     "es": "Ayuda",
     "de": "Hilfe",
     "folge": 374,
@@ -841,22 +916,21 @@ export const REAL_WORDS = [
     "src": "podcast"
   },
   {
-    "es": "Bailando",
-    "de": "tanzend",
-    "folge": 415,
-    "count": 2,
-    "tier": "real",
-    "kat": "song",
-    "unsicher": true,
-    "src": "podcast"
-  },
-  {
     "es": "Bicicleta",
     "de": "Fahrrad",
     "folge": 415,
     "count": 2,
     "tier": "real",
     "kat": "beschreiben",
+    "src": "podcast"
+  },
+  {
+    "es": "Bienvenidos",
+    "de": "Willkommen",
+    "folge": 347,
+    "count": 2,
+    "tier": "real",
+    "kat": "gruss",
     "src": "podcast"
   },
   {
@@ -924,16 +998,6 @@ export const REAL_WORDS = [
     "src": "podcast"
   },
   {
-    "es": "La",
-    "de": "die",
-    "folge": 415,
-    "count": 2,
-    "tier": "real",
-    "kat": "baustein",
-    "unsicher": true,
-    "src": "podcast"
-  },
-  {
     "es": "Martes",
     "de": "Dienstag",
     "folge": 403,
@@ -986,24 +1050,6 @@ export const REAL_WORDS = [
     "count": 1,
     "tier": "real",
     "kat": "vorstellen",
-    "src": "podcast"
-  },
-  {
-    "es": "Bailar",
-    "de": "tanzen",
-    "folge": 415,
-    "count": 1,
-    "tier": "real",
-    "kat": "song",
-    "src": "podcast"
-  },
-  {
-    "es": "Bienvenidos",
-    "de": "Willkommen",
-    "folge": 347,
-    "count": 1,
-    "tier": "real",
-    "kat": "gruss",
     "src": "podcast"
   },
   {
@@ -1201,6 +1247,15 @@ export const REAL_WORDS = [
     "src": "podcast"
   },
   {
+    "es": "Próspero año y felicidad",
+    "de": "„Ein gutes neues Jahr und viel Glück.\" (Liedzeile)",
+    "folge": 434,
+    "count": 1,
+    "tier": "real",
+    "kat": "song",
+    "src": "podcast"
+  },
+  {
     "es": "Quieres un café o un té",
     "de": "„Möchtest du einen Kaffee oder einen Tee?\"",
     "folge": 345,
@@ -1256,6 +1311,15 @@ export const REAL_WORDS = [
     "src": "podcast"
   },
   {
+    "es": "Un",
+    "de": "ein",
+    "folge": 434,
+    "count": 1,
+    "tier": "real",
+    "kat": "baustein",
+    "src": "podcast"
+  },
+  {
     "es": "Vacaciones",
     "de": "Urlaub",
     "folge": 403,
@@ -1307,7 +1371,7 @@ export const LEHN_WORDS = [
     "es": "Tequila",
     "de": "Agavenschnaps",
     "folge": null,
-    "count": 23,
+    "count": 24,
     "tier": "lehnwort",
     "kat": "vokabel",
     "src": "beide"
@@ -1316,7 +1380,7 @@ export const LEHN_WORDS = [
     "es": "Taco",
     "de": "Maisfladen",
     "folge": null,
-    "count": 14,
+    "count": 19,
     "tier": "lehnwort",
     "kat": "vokabel",
     "src": "beide"
@@ -1325,7 +1389,7 @@ export const LEHN_WORDS = [
     "es": "Tapas",
     "de": "Häppchen",
     "folge": null,
-    "count": 14,
+    "count": 15,
     "tier": "lehnwort",
     "kat": "vokabel",
     "src": "podcast"
@@ -1436,7 +1500,7 @@ export const WORD_BY_ES = {
     "es": "Hola",
     "de": "Hallo",
     "folge": 347,
-    "count": 9,
+    "count": 11,
     "tier": "real",
     "kat": "gruss",
     "src": "podcast"
@@ -1448,6 +1512,24 @@ export const WORD_BY_ES = {
     "count": 8,
     "tier": "real",
     "kat": "wochentag",
+    "src": "podcast"
+  },
+  "La": {
+    "es": "La",
+    "de": "die",
+    "folge": 415,
+    "count": 7,
+    "tier": "real",
+    "kat": "baustein",
+    "src": "podcast"
+  },
+  "Bailar": {
+    "es": "Bailar",
+    "de": "tanzen",
+    "folge": 415,
+    "count": 6,
+    "tier": "real",
+    "kat": "song",
     "src": "podcast"
   },
   "Alemania": {
@@ -1486,6 +1568,15 @@ export const WORD_BY_ES = {
     "kat": "vokabel",
     "src": "podcast"
   },
+  "Feliz Navidad": {
+    "es": "Feliz Navidad",
+    "de": "frohe Weihnachten",
+    "folge": 434,
+    "count": 4,
+    "tier": "real",
+    "kat": "song",
+    "src": "podcast"
+  },
   "Lunes": {
     "es": "Lunes",
     "de": "Montag",
@@ -1493,6 +1584,15 @@ export const WORD_BY_ES = {
     "count": 4,
     "tier": "real",
     "kat": "wochentag",
+    "src": "podcast"
+  },
+  "Para": {
+    "es": "Para",
+    "de": "für",
+    "folge": 434,
+    "count": 4,
+    "tier": "real",
+    "kat": "baustein",
     "src": "podcast"
   },
   "Qué tal": {
@@ -1529,6 +1629,33 @@ export const WORD_BY_ES = {
     "count": 4,
     "tier": "real",
     "kat": "vorstellen",
+    "src": "podcast"
+  },
+  "Adiós": {
+    "es": "Adiós",
+    "de": "Tschüss",
+    "folge": 415,
+    "count": 3,
+    "tier": "real",
+    "kat": "gruss",
+    "src": "podcast"
+  },
+  "Amigo": {
+    "es": "Amigo",
+    "de": "Freund",
+    "folge": 339,
+    "count": 3,
+    "tier": "real",
+    "kat": "vokabel",
+    "src": "podcast"
+  },
+  "Bailando": {
+    "es": "Bailando",
+    "de": "tanzend",
+    "folge": 415,
+    "count": 3,
+    "tier": "real",
+    "kat": "song",
     "src": "podcast"
   },
   "Compañero": {
@@ -1578,26 +1705,6 @@ export const WORD_BY_ES = {
     "kat": "vorstellen",
     "src": "podcast"
   },
-  "Adiós": {
-    "es": "Adiós",
-    "de": "Tschüss",
-    "folge": 415,
-    "count": 2,
-    "tier": "real",
-    "kat": "gruss",
-    "unsicher": true,
-    "src": "podcast"
-  },
-  "Amigo": {
-    "es": "Amigo",
-    "de": "Freund",
-    "folge": 339,
-    "count": 2,
-    "tier": "real",
-    "kat": "vokabel",
-    "unsicher": true,
-    "src": "podcast"
-  },
   "Ayuda": {
     "es": "Ayuda",
     "de": "Hilfe",
@@ -1607,16 +1714,6 @@ export const WORD_BY_ES = {
     "kat": "vokabel",
     "src": "podcast"
   },
-  "Bailando": {
-    "es": "Bailando",
-    "de": "tanzend",
-    "folge": 415,
-    "count": 2,
-    "tier": "real",
-    "kat": "song",
-    "unsicher": true,
-    "src": "podcast"
-  },
   "Bicicleta": {
     "es": "Bicicleta",
     "de": "Fahrrad",
@@ -1624,6 +1721,15 @@ export const WORD_BY_ES = {
     "count": 2,
     "tier": "real",
     "kat": "beschreiben",
+    "src": "podcast"
+  },
+  "Bienvenidos": {
+    "es": "Bienvenidos",
+    "de": "Willkommen",
+    "folge": 347,
+    "count": 2,
+    "tier": "real",
+    "kat": "gruss",
     "src": "podcast"
   },
   "Bombona de gas": {
@@ -1690,16 +1796,6 @@ export const WORD_BY_ES = {
     "kat": "gruss",
     "src": "podcast"
   },
-  "La": {
-    "es": "La",
-    "de": "die",
-    "folge": 415,
-    "count": 2,
-    "tier": "real",
-    "kat": "baustein",
-    "unsicher": true,
-    "src": "podcast"
-  },
   "Martes": {
     "es": "Martes",
     "de": "Dienstag",
@@ -1753,24 +1849,6 @@ export const WORD_BY_ES = {
     "count": 1,
     "tier": "real",
     "kat": "vorstellen",
-    "src": "podcast"
-  },
-  "Bailar": {
-    "es": "Bailar",
-    "de": "tanzen",
-    "folge": 415,
-    "count": 1,
-    "tier": "real",
-    "kat": "song",
-    "src": "podcast"
-  },
-  "Bienvenidos": {
-    "es": "Bienvenidos",
-    "de": "Willkommen",
-    "folge": 347,
-    "count": 1,
-    "tier": "real",
-    "kat": "gruss",
     "src": "podcast"
   },
   "Bueno": {
@@ -1967,6 +2045,15 @@ export const WORD_BY_ES = {
     "kat": "beschreiben",
     "src": "podcast"
   },
+  "Próspero año y felicidad": {
+    "es": "Próspero año y felicidad",
+    "de": "„Ein gutes neues Jahr und viel Glück.\" (Liedzeile)",
+    "folge": 434,
+    "count": 1,
+    "tier": "real",
+    "kat": "song",
+    "src": "podcast"
+  },
   "Quieres un café o un té": {
     "es": "Quieres un café o un té",
     "de": "„Möchtest du einen Kaffee oder einen Tee?\"",
@@ -2022,6 +2109,15 @@ export const WORD_BY_ES = {
     "kat": "vorstellen",
     "src": "podcast"
   },
+  "Un": {
+    "es": "Un",
+    "de": "ein",
+    "folge": 434,
+    "count": 1,
+    "tier": "real",
+    "kat": "baustein",
+    "src": "podcast"
+  },
   "Vacaciones": {
     "es": "Vacaciones",
     "de": "Urlaub",
@@ -2071,7 +2167,7 @@ export const WORD_BY_ES = {
     "es": "Tequila",
     "de": "Agavenschnaps",
     "folge": null,
-    "count": 23,
+    "count": 24,
     "tier": "lehnwort",
     "kat": "vokabel",
     "src": "beide"
@@ -2080,7 +2176,7 @@ export const WORD_BY_ES = {
     "es": "Taco",
     "de": "Maisfladen",
     "folge": null,
-    "count": 14,
+    "count": 19,
     "tier": "lehnwort",
     "kat": "vokabel",
     "src": "beide"
@@ -2089,7 +2185,7 @@ export const WORD_BY_ES = {
     "es": "Tapas",
     "de": "Häppchen",
     "folge": null,
-    "count": 14,
+    "count": 15,
     "tier": "lehnwort",
     "kat": "vokabel",
     "src": "podcast"
@@ -2186,21 +2282,21 @@ export const WORD_BY_ES = {
   }
 };
 
-export const GROWTH = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,4,8,8,13,13,15,15,15,18,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,20,20,20,20,20,20,20,21,21,21,21,21,21,22,23,23,23,23,23,23,23,23,23,23,29,35,46,46,46,55,55,55,55,55,55,55,55,55,55,55,55,68,68,68,68,68,68,68,68,68,68,69,69,69];
+export const GROWTH = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,4,8,8,13,13,15,15,15,18,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,20,20,20,20,20,20,20,21,21,21,21,21,21,22,23,23,23,23,23,23,23,23,23,23,29,35,46,46,46,55,55,55,55,55,55,55,55,55,55,55,55,68,68,68,68,68,68,68,68,68,68,69,69,69,69,69,69,69,69,69,73];
 
 export const FACTS = [
   {
-    "value": 69,
+    "value": 73,
     "suffix": "",
     "label": "Wörter Spanisch"
   },
   {
-    "value": 149,
+    "value": 175,
     "suffix": "",
     "label": "mal gesagt"
   },
   {
-    "value": 240,
+    "value": 247,
     "suffix": "",
     "label": "Folgen ausgewertet"
   }
@@ -2208,7 +2304,7 @@ export const FACTS = [
 
 export const PODCAST = {
   "name": "Edeltalk",
-  "episodes": 240
+  "episodes": 247
 };
 
 /* Kevins eigene Kanäle. Untertitel kennen keine Sprecher, deshalb ist jeder
@@ -2235,7 +2331,7 @@ export const KANAL = {
 };
 
 /* Gerechnete Gesamtlaufzeit des ausgewerteten Materials, in Stunden. */
-export const STUNDEN = 343;
+export const STUNDEN = 356;
 
 /* Soundboard: jede zählende Nennung mit Video-ID und Start/Ende in Sekunden.
    Abgespielt wird über den YouTube-Player, nicht über eigene Audiodateien. */
@@ -3353,7 +3449,7 @@ export const KATEGORIEN = [
         "es": "Hola",
         "de": "Hallo",
         "folge": 347,
-        "count": 9,
+        "count": 11,
         "tier": "real",
         "kat": "gruss",
         "src": "podcast"
@@ -3371,17 +3467,7 @@ export const KATEGORIEN = [
         "es": "Adiós",
         "de": "Tschüss",
         "folge": 415,
-        "count": 2,
-        "tier": "real",
-        "kat": "gruss",
-        "unsicher": true,
-        "src": "podcast"
-      },
-      {
-        "es": "Hola qué tal",
-        "de": "„Hallo, wie geht’s?“",
-        "folge": 349,
-        "count": 2,
+        "count": 3,
         "tier": "real",
         "kat": "gruss",
         "src": "podcast"
@@ -3390,7 +3476,16 @@ export const KATEGORIEN = [
         "es": "Bienvenidos",
         "de": "Willkommen",
         "folge": 347,
-        "count": 1,
+        "count": 2,
+        "tier": "real",
+        "kat": "gruss",
+        "src": "podcast"
+      },
+      {
+        "es": "Hola qué tal",
+        "de": "„Hallo, wie geht’s?“",
+        "folge": 349,
+        "count": 2,
         "tier": "real",
         "kat": "gruss",
         "src": "podcast"
@@ -3785,13 +3880,30 @@ export const KATEGORIEN = [
     "hint": "Kevins eigene Methode: Liedzeilen als Eselsbrücke.",
     "words": [
       {
+        "es": "Bailar",
+        "de": "tanzen",
+        "folge": 415,
+        "count": 6,
+        "tier": "real",
+        "kat": "song",
+        "src": "podcast"
+      },
+      {
+        "es": "Feliz Navidad",
+        "de": "frohe Weihnachten",
+        "folge": 434,
+        "count": 4,
+        "tier": "real",
+        "kat": "song",
+        "src": "podcast"
+      },
+      {
         "es": "Bailando",
         "de": "tanzend",
         "folge": 415,
-        "count": 2,
+        "count": 3,
         "tier": "real",
         "kat": "song",
-        "unsicher": true,
         "src": "podcast"
       },
       {
@@ -3819,15 +3931,6 @@ export const KATEGORIEN = [
         "de": "Nacht",
         "folge": 425,
         "count": 2,
-        "tier": "real",
-        "kat": "song",
-        "src": "podcast"
-      },
-      {
-        "es": "Bailar",
-        "de": "tanzen",
-        "folge": 415,
-        "count": 1,
         "tier": "real",
         "kat": "song",
         "src": "podcast"
@@ -3861,6 +3964,15 @@ export const KATEGORIEN = [
         "kat": "song",
         "unsicher": true,
         "src": "podcast"
+      },
+      {
+        "es": "Próspero año y felicidad",
+        "de": "„Ein gutes neues Jahr und viel Glück.\" (Liedzeile)",
+        "folge": 434,
+        "count": 1,
+        "tier": "real",
+        "kat": "song",
+        "src": "podcast"
       }
     ]
   },
@@ -3874,6 +3986,15 @@ export const KATEGORIEN = [
         "de": "fünf",
         "folge": 352,
         "count": 4,
+        "tier": "real",
+        "kat": "vokabel",
+        "src": "podcast"
+      },
+      {
+        "es": "Amigo",
+        "de": "Freund",
+        "folge": 339,
+        "count": 3,
         "tier": "real",
         "kat": "vokabel",
         "src": "podcast"
@@ -3893,16 +4014,6 @@ export const KATEGORIEN = [
         "de": "verrückt",
         "folge": 353,
         "count": 3,
-        "tier": "real",
-        "kat": "vokabel",
-        "unsicher": true,
-        "src": "podcast"
-      },
-      {
-        "es": "Amigo",
-        "de": "Freund",
-        "folge": 339,
-        "count": 2,
         "tier": "real",
         "kat": "vokabel",
         "unsicher": true,
@@ -3970,6 +4081,24 @@ export const KATEGORIEN = [
     "hint": "Artikel und kleine Wörter. Zählen nur innerhalb eines spanischen Satzes.",
     "words": [
       {
+        "es": "La",
+        "de": "die",
+        "folge": 415,
+        "count": 7,
+        "tier": "real",
+        "kat": "baustein",
+        "src": "podcast"
+      },
+      {
+        "es": "Para",
+        "de": "für",
+        "folge": 434,
+        "count": 4,
+        "tier": "real",
+        "kat": "baustein",
+        "src": "podcast"
+      },
+      {
         "es": "Una",
         "de": "eine",
         "folge": 400,
@@ -3997,16 +4126,6 @@ export const KATEGORIEN = [
         "src": "podcast"
       },
       {
-        "es": "La",
-        "de": "die",
-        "folge": 415,
-        "count": 2,
-        "tier": "real",
-        "kat": "baustein",
-        "unsicher": true,
-        "src": "podcast"
-      },
-      {
         "es": "Con",
         "de": "mit",
         "folge": 347,
@@ -4019,6 +4138,15 @@ export const KATEGORIEN = [
         "es": "De",
         "de": "von",
         "folge": 400,
+        "count": 1,
+        "tier": "real",
+        "kat": "baustein",
+        "src": "podcast"
+      },
+      {
+        "es": "Un",
+        "de": "ein",
+        "folge": 434,
         "count": 1,
         "tier": "real",
         "kat": "baustein",
@@ -4053,7 +4181,7 @@ export const MEHRFACH = [
     "es": "Hola",
     "de": "Hallo",
     "folge": 347,
-    "count": 9,
+    "count": 11,
     "tier": "real",
     "kat": "gruss",
     "src": "podcast"
@@ -4065,6 +4193,24 @@ export const MEHRFACH = [
     "count": 8,
     "tier": "real",
     "kat": "wochentag",
+    "src": "podcast"
+  },
+  {
+    "es": "La",
+    "de": "die",
+    "folge": 415,
+    "count": 7,
+    "tier": "real",
+    "kat": "baustein",
+    "src": "podcast"
+  },
+  {
+    "es": "Bailar",
+    "de": "tanzen",
+    "folge": 415,
+    "count": 6,
+    "tier": "real",
+    "kat": "song",
     "src": "podcast"
   },
   {
@@ -4104,12 +4250,30 @@ export const MEHRFACH = [
     "src": "podcast"
   },
   {
+    "es": "Feliz Navidad",
+    "de": "frohe Weihnachten",
+    "folge": 434,
+    "count": 4,
+    "tier": "real",
+    "kat": "song",
+    "src": "podcast"
+  },
+  {
     "es": "Lunes",
     "de": "Montag",
     "folge": 403,
     "count": 4,
     "tier": "real",
     "kat": "wochentag",
+    "src": "podcast"
+  },
+  {
+    "es": "Para",
+    "de": "für",
+    "folge": 434,
+    "count": 4,
+    "tier": "real",
+    "kat": "baustein",
     "src": "podcast"
   },
   {
@@ -4146,6 +4310,33 @@ export const MEHRFACH = [
     "count": 4,
     "tier": "real",
     "kat": "vorstellen",
+    "src": "podcast"
+  },
+  {
+    "es": "Adiós",
+    "de": "Tschüss",
+    "folge": 415,
+    "count": 3,
+    "tier": "real",
+    "kat": "gruss",
+    "src": "podcast"
+  },
+  {
+    "es": "Amigo",
+    "de": "Freund",
+    "folge": 339,
+    "count": 3,
+    "tier": "real",
+    "kat": "vokabel",
+    "src": "podcast"
+  },
+  {
+    "es": "Bailando",
+    "de": "tanzend",
+    "folge": 415,
+    "count": 3,
+    "tier": "real",
+    "kat": "song",
     "src": "podcast"
   },
   {
@@ -4196,26 +4387,6 @@ export const MEHRFACH = [
     "src": "podcast"
   },
   {
-    "es": "Adiós",
-    "de": "Tschüss",
-    "folge": 415,
-    "count": 2,
-    "tier": "real",
-    "kat": "gruss",
-    "unsicher": true,
-    "src": "podcast"
-  },
-  {
-    "es": "Amigo",
-    "de": "Freund",
-    "folge": 339,
-    "count": 2,
-    "tier": "real",
-    "kat": "vokabel",
-    "unsicher": true,
-    "src": "podcast"
-  },
-  {
     "es": "Ayuda",
     "de": "Hilfe",
     "folge": 374,
@@ -4225,22 +4396,21 @@ export const MEHRFACH = [
     "src": "podcast"
   },
   {
-    "es": "Bailando",
-    "de": "tanzend",
-    "folge": 415,
-    "count": 2,
-    "tier": "real",
-    "kat": "song",
-    "unsicher": true,
-    "src": "podcast"
-  },
-  {
     "es": "Bicicleta",
     "de": "Fahrrad",
     "folge": 415,
     "count": 2,
     "tier": "real",
     "kat": "beschreiben",
+    "src": "podcast"
+  },
+  {
+    "es": "Bienvenidos",
+    "de": "Willkommen",
+    "folge": 347,
+    "count": 2,
+    "tier": "real",
+    "kat": "gruss",
     "src": "podcast"
   },
   {
@@ -4308,16 +4478,6 @@ export const MEHRFACH = [
     "src": "podcast"
   },
   {
-    "es": "La",
-    "de": "die",
-    "folge": 415,
-    "count": 2,
-    "tier": "real",
-    "kat": "baustein",
-    "unsicher": true,
-    "src": "podcast"
-  },
-  {
     "es": "Martes",
     "de": "Dienstag",
     "folge": 403,
@@ -4373,24 +4533,6 @@ export const EINMAL = [
     "count": 1,
     "tier": "real",
     "kat": "vorstellen",
-    "src": "podcast"
-  },
-  {
-    "es": "Bailar",
-    "de": "tanzen",
-    "folge": 415,
-    "count": 1,
-    "tier": "real",
-    "kat": "song",
-    "src": "podcast"
-  },
-  {
-    "es": "Bienvenidos",
-    "de": "Willkommen",
-    "folge": 347,
-    "count": 1,
-    "tier": "real",
-    "kat": "gruss",
     "src": "podcast"
   },
   {
@@ -4588,6 +4730,15 @@ export const EINMAL = [
     "src": "podcast"
   },
   {
+    "es": "Próspero año y felicidad",
+    "de": "„Ein gutes neues Jahr und viel Glück.\" (Liedzeile)",
+    "folge": 434,
+    "count": 1,
+    "tier": "real",
+    "kat": "song",
+    "src": "podcast"
+  },
+  {
     "es": "Quieres un café o un té",
     "de": "„Möchtest du einen Kaffee oder einen Tee?\"",
     "folge": 345,
@@ -4640,6 +4791,15 @@ export const EINMAL = [
     "count": 1,
     "tier": "real",
     "kat": "vorstellen",
+    "src": "podcast"
+  },
+  {
+    "es": "Un",
+    "de": "ein",
+    "folge": 434,
+    "count": 1,
+    "tier": "real",
+    "kat": "baustein",
     "src": "podcast"
   },
   {
@@ -7056,8 +7216,8 @@ export const FOLGEN = [
     "dur": "1:29:51",
     "words": [
       "Bicicleta",
-      "Bailando",
       "Adiós",
+      "Bailando",
       "La",
       "Gente",
       "Muy",
@@ -7193,5 +7353,80 @@ export const FOLGEN = [
     "words": [],
     "loan": [],
     "cumulative": 69
+  },
+  {
+    "n": 241,
+    "ep": 428,
+    "title": "BUNT über erste Welthits, Kündigung bei Porsche und wütende Clubbesitzer",
+    "date": "8.11.2026",
+    "dur": "1:56:30",
+    "words": [],
+    "loan": [],
+    "cumulative": 69
+  },
+  {
+    "n": 242,
+    "ep": 429,
+    "title": "Wo es warm ist wird auch mal kalt",
+    "date": "15.11.2026",
+    "dur": "1:22:43",
+    "words": [],
+    "loan": [],
+    "cumulative": 69
+  },
+  {
+    "n": 243,
+    "ep": 430,
+    "title": "Max über Kritik an Food Reviews, seinen Weg von Minecraft zum Kochen & Mental Health",
+    "date": "22.11.2026",
+    "dur": "1:51:44",
+    "words": [],
+    "loan": [],
+    "cumulative": 69
+  },
+  {
+    "n": 244,
+    "ep": 431,
+    "title": "Matthias Berger über Magier mit der Maske und erste Auftritte",
+    "date": "29.11.2026",
+    "dur": "2:20:15",
+    "words": [],
+    "loan": [],
+    "cumulative": 69
+  },
+  {
+    "n": 245,
+    "ep": 432,
+    "title": "Elquaria über Kindheit in der Schweiz, Ausgrenzung und ihren ersten Crush",
+    "date": "6.12.2026",
+    "dur": "1:52:07",
+    "words": [],
+    "loan": [],
+    "cumulative": 69
+  },
+  {
+    "n": 246,
+    "ep": 433,
+    "title": "In dubio pro amore",
+    "date": "13.12.2026",
+    "dur": "1:27:31",
+    "words": [],
+    "loan": [],
+    "cumulative": 69
+  },
+  {
+    "n": 247,
+    "ep": 434,
+    "title": "Die große Weihnachtsfolge",
+    "date": "20.12.2026",
+    "dur": "1:29:36",
+    "words": [
+      "Feliz Navidad",
+      "Para",
+      "Próspero año y felicidad",
+      "Un"
+    ],
+    "loan": [],
+    "cumulative": 73
   }
 ];
