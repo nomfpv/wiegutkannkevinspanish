@@ -1,7 +1,11 @@
 {
-  "stand": "2026-12-24T12:16:56.471Z",
+  "stand": "2026-12-27T19:01:18.516Z",
   "hinweis": "verdict: \"kevin\" = zählt + Soundboard | \"auto\" = zählt, kein Soundboard | \"andere\" = Dominik/Gast/kein Treffer | null = ungeprüft (zählt nicht)",
   "folgen": [
+    {
+      "id": "9qV0hHKz0Fw",
+      "title": "CrispyRob über Kontrollverlust, YouTube-Comeback und Beyblade-Turniere (#435)"
+    },
     {
       "id": "eg5BD6YV9A4",
       "title": "Die große Weihnachtsfolge (#434)"

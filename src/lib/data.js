@@ -1,12 +1,12 @@
 /* Automatisch generiert von scripts/build-data.mjs
-   Stand: 24. Dezember 2026
+   Stand: 27. Dezember 2026
    Channel: https://www.youtube.com/@edeltalkpodcast/videos
-   Reihenfolge: chronologisch (Folge 1 = älteste der 247 ausgewerteten).
+   Reihenfolge: chronologisch (Folge 1 = älteste der 248 ausgewerteten).
    WORDS/REAL_WORDS = echtes Spanisch (zählt). LEHN_WORDS = Essen-Lehnwörter (zählt nicht).
  */
 
-export const STAND = "24. Dezember 2026";
-export const EPISODES = 247;
+export const STAND = "27. Dezember 2026";
+export const EPISODES = 248;
 
 export const WORD_COUNT = 73;
 export const LEHN_COUNT = 14;
@@ -2282,7 +2282,7 @@ export const WORD_BY_ES = {
   }
 };
 
-export const GROWTH = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,4,8,8,13,13,15,15,15,18,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,20,20,20,20,20,20,20,21,21,21,21,21,21,22,23,23,23,23,23,23,23,23,23,23,29,35,46,46,46,55,55,55,55,55,55,55,55,55,55,55,55,68,68,68,68,68,68,68,68,68,68,69,69,69,69,69,69,69,69,69,73];
+export const GROWTH = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,4,8,8,13,13,15,15,15,18,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,20,20,20,20,20,20,20,21,21,21,21,21,21,22,23,23,23,23,23,23,23,23,23,23,29,35,46,46,46,55,55,55,55,55,55,55,55,55,55,55,55,68,68,68,68,68,68,68,68,68,68,69,69,69,69,69,69,69,69,69,73,73];
 
 export const FACTS = [
   {
@@ -2296,7 +2296,7 @@ export const FACTS = [
     "label": "mal gesagt"
   },
   {
-    "value": 247,
+    "value": 248,
     "suffix": "",
     "label": "Folgen ausgewertet"
   }
@@ -2304,7 +2304,7 @@ export const FACTS = [
 
 export const PODCAST = {
   "name": "Edeltalk",
-  "episodes": 247
+  "episodes": 248
 };
 
 /* Kevins eigene Kanäle. Untertitel kennen keine Sprecher, deshalb ist jeder
@@ -2331,7 +2331,7 @@ export const KANAL = {
 };
 
 /* Gerechnete Gesamtlaufzeit des ausgewerteten Materials, in Stunden. */
-export const STUNDEN = 356;
+export const STUNDEN = 357;
 
 /* Soundboard: jede zählende Nennung mit Video-ID und Start/Ende in Sekunden.
    Abgespielt wird über den YouTube-Player, nicht über eigene Audiodateien. */
@@ -7426,6 +7426,16 @@ export const FOLGEN = [
       "Próspero año y felicidad",
       "Un"
     ],
+    "loan": [],
+    "cumulative": 73
+  },
+  {
+    "n": 248,
+    "ep": 435,
+    "title": "CrispyRob über Kontrollverlust, YouTube-Comeback und Beyblade-Turniere",
+    "date": "27.12.2026",
+    "dur": "1:45:25",
+    "words": [],
     "loan": [],
     "cumulative": 73
   }

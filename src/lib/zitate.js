@@ -1,7 +1,7 @@
 /* Erzeugt von scripts/build-zitate.mjs — nicht von Hand ändern.
    95 Stellen im Wortlaut aus den Auto-Untertiteln, nur
    Treffer, die belegt von Kevin stammen. Dazu 28 Wörter, die
-   belegt von Dominik oder einem Gast kamen. Stand: 2026-12-24T12:16:56.471Z. */
+   belegt von Dominik oder einem Gast kamen. Stand: 2026-12-27T19:01:18.516Z. */
 
 export const ZITATE = [
  {
